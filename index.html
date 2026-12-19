@@ -77,7 +77,7 @@
                 background: #ffffff !important;
                 display: block !important;
             }
-            #loginScreen, #mainApp, #modalProfil, #modalPeriode, #modalHapusLog, #toast {
+            #loginScreen, #mainApp, #modalProfil, #modalPeriode, #modalHapusLog, #modalPanduan, #toast {
                 display: none !important;
             }
             #printReport {
@@ -242,7 +242,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
                         </svg>
                     </button>
-                    <button type="button" onclick="bukaModalPeriode()" class="px-2 text-center min-w-[110px]">
+                    <button type="button" onclick="bukaModalPeriode()" class="px-2 text-center min-w-[104px]">
                         <div class="text-[8px] font-extrabold tracking-widest uppercase text-[#0F3D52]/65 leading-none">REKAP LEMBUR</div>
                         <div id="headerPeriodeBadge" class="text-xs font-extrabold text-[#0F3D52] leading-tight mt-0.5">November 2026</div>
                     </button>
@@ -254,13 +254,20 @@
                     </button>
                 </div>
 
-                <button type="button" onclick="bukaModalProfil()" title="Pengaturan Profil & Akun" aria-label="Pengaturan Profil"
-                    class="w-10 h-10 rounded-full bg-white/65 hover:bg-white/90 flex items-center justify-center transition active:scale-95 shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                </button>
+                <!-- Header Right Actions: Panduan (?) & Profil -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="bukaModalPanduan()" title="Panduan Penggunaan" aria-label="Panduan Penggunaan"
+                        class="w-10 h-10 rounded-full bg-white/65 hover:bg-white/90 flex items-center justify-center transition active:scale-95 font-extrabold text-sm text-[#0F3D52]">
+                        ?
+                    </button>
+                    <button type="button" onclick="bukaModalProfil()" title="Pengaturan Profil & Akun" aria-label="Pengaturan Profil"
+                        class="w-10 h-10 rounded-full bg-white/65 hover:bg-white/90 flex items-center justify-center transition active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <!-- Employee Profile Row -->
@@ -376,6 +383,10 @@
                             <span class="text-slate-600 min-w-0 flex-1 text-left">Nett (Shift Malam + Hari Raya)</span>
                             <span id="prevNettTambahan" class="font-bold text-emerald-700 whitespace-nowrap shrink-0 text-right">Rp 0</span>
                         </div>
+                        <div class="flex items-center justify-between gap-3 w-full pt-1.5 border-t border-[#B8DCEB]">
+                            <span class="font-extrabold text-[#0F3D52] min-w-0 flex-1 text-left">Total Estimasi Hari Ini</span>
+                            <span id="prevTotalHari" class="font-extrabold text-emerald-700 whitespace-nowrap shrink-0 text-right">Rp 0</span>
+                        </div>
                     </div>
 
                     <button type="button" id="btnSubmitLembur" onclick="simpanLemburTanggal()"
@@ -477,41 +488,6 @@
                                 </tr>
                             </tbody>
                         </table>
-                    </div>
-                </div>
-
-                <!-- Section: REGULER & THP TGL 10 -->
-                <div class="w-full bg-white rounded-[28px] p-5 soft-card-shadow border border-white space-y-3">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                        <h4 class="text-xs font-extrabold text-[#0F3D52] uppercase tracking-wider">REGULER &amp; THP TGL 10</h4>
-                        <span id="metaPtkpBadge" class="text-[10px] font-bold bg-[#EAF6FA] text-[#0F3D52] px-2.5 py-0.5 rounded-full">K3 / PERMANENT</span>
-                    </div>
-                    <div id="absensiSummaryRow" class="grid grid-cols-5 gap-1.5 text-center tabular-nums text-[10px]"></div>
-                    <div class="w-full bg-[#EAF6FA] rounded-xl p-3.5 space-y-2 border border-[#D4EBF3] text-xs">
-                        <div class="flex items-center justify-between gap-3 w-full">
-                            <span class="text-slate-600 min-w-0 flex-1 text-left">U. Transport Harian</span>
-                            <span id="refTransHarian" class="font-semibold whitespace-nowrap shrink-0 text-right tabular-nums">Rp 770.000</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-3 w-full">
-                            <span class="text-slate-600 min-w-0 flex-1 text-left">U. Makan Harian</span>
-                            <span id="refMakanHarian" class="font-semibold whitespace-nowrap shrink-0 text-right tabular-nums">Rp 15.900</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-3 w-full">
-                            <span class="text-slate-600 min-w-0 flex-1 text-left">THP Lembur, Mkn &amp; Trans</span>
-                            <span id="refThpLmt" class="font-semibold whitespace-nowrap shrink-0 text-right tabular-nums">Rp 12.279.970</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-3 w-full text-emerald-700">
-                            <span class="min-w-0 flex-1 text-left">Tunj. Pajak Tgl 10</span>
-                            <span id="refTunjPajak" class="font-semibold whitespace-nowrap shrink-0 text-right tabular-nums">+ Rp 724.779</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-3 w-full text-rose-600">
-                            <span class="min-w-0 flex-1 text-left">Pot. Pajak Tgl 10</span>
-                            <span id="refPotPajak" class="font-semibold whitespace-nowrap shrink-0 text-right tabular-nums">- Rp 1.946.136</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-3 w-full pt-2 border-t border-[#B8DCEB]">
-                            <span class="font-extrabold min-w-0 flex-1 text-left">THP Karyawan</span>
-                            <span id="refThpSlip" class="font-extrabold text-[#0F3D52] whitespace-nowrap shrink-0 text-right tabular-nums">Rp 11.058.613</span>
-                        </div>
                     </div>
                 </div>
 
@@ -771,6 +747,62 @@
         </div>
     </div>
 
+    <!-- ================= MODAL PANDUAN PENGGUNAAN ================= -->
+    <div id="modalPanduan" class="fixed inset-0 bg-[#0F3D52]/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-[28px] p-5 w-full max-w-sm space-y-4 shadow-2xl my-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <div>
+                    <h3 class="text-base font-extrabold text-[#0F3D52]">Panduan Penggunaan</h3>
+                    <p class="text-[10px] text-slate-500">Alur lengkap dari gaji pokok hingga total harian</p>
+                </div>
+                <button type="button" onclick="tutupModalPanduan()" aria-label="Tutup panduan"
+                    class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-bold">&times;</button>
+            </div>
+
+            <ol class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                <li class="flex gap-2.5 bg-[#EAF6FA] rounded-2xl p-3 border border-[#D4EBF3]">
+                    <span class="w-6 h-6 rounded-full deep-teal text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">1</span>
+                    <div>
+                        <div class="font-extrabold text-[#0F3D52]">Input Gaji Pokok di Tab Tarif</div>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Buka <strong>Tarif</strong>, isi <strong>Upah Pokok</strong> (default <code>9594500</code>), lalu aktifkan <strong>Hitung Otomatis Tarif</strong> agar <strong>TULGP / Jam</strong> terisi otomatis. Sesuaikan <strong>TULMT / Jam</strong> (<code>8160</code>), <strong>Makan Lembur</strong> (<code>15900</code>), <strong>Transport Lembur</strong> (<code>7000</code>), dan <strong>Shift Malam</strong> (<code>9000</code>).</p>
+                    </div>
+                </li>
+                <li class="flex gap-2.5 bg-[#EAF6FA] rounded-2xl p-3 border border-[#D4EBF3]">
+                    <span class="w-6 h-6 rounded-full deep-teal text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">2</span>
+                    <div>
+                        <div class="font-extrabold text-[#0F3D52]">Pilih Tanggal &amp; Kategori Hari di Input</div>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Geser strip tanggal pada tab <strong>Input</strong>, lalu pilih <strong>Kategori Hari</strong> (Kerja Biasa, Libur Mingguan, atau Libur Resmi).</p>
+                    </div>
+                </li>
+                <li class="flex gap-2.5 bg-[#EAF6FA] rounded-2xl p-3 border border-[#D4EBF3]">
+                    <span class="w-6 h-6 rounded-full deep-teal text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">3</span>
+                    <div>
+                        <div class="font-extrabold text-[#0F3D52]">Isi Jam Aktual &amp; Ceklis Tunjangan</div>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Ketik <strong>Jam Aktual</strong> atau pilih chip cepat (<code>2, 3, 4, 7, 8</code>). Centang <strong>Makan (&ge;3j)</strong>, <strong>Transport</strong>, <strong>Shift Malam</strong>, atau <strong>Hari Raya</strong> sesuai kebutuhan, lalu cek <strong>Total Estimasi Hari Ini</strong> sebelum menekan <strong>Simpan Lembur</strong>.</p>
+                    </div>
+                </li>
+                <li class="flex gap-2.5 bg-[#EAF6FA] rounded-2xl p-3 border border-[#D4EBF3]">
+                    <span class="w-6 h-6 rounded-full deep-teal text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">4</span>
+                    <div>
+                        <div class="font-extrabold text-[#0F3D52]">Catat Koreksi Lintas Bulan</div>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Untuk rapel bulan lalu yang dibayar bulan ini, buka <strong>Koreksi</strong>. Pilih <strong>Tanggal Asal Lembur</strong> bebas lintas bulan, isi jam &amp; ceklis, lalu simpan. Koreksi otomatis masuk ke kolom <strong>KOREKSI</strong> pada slip bulan aktif.</p>
+                    </div>
+                </li>
+                <li class="flex gap-2.5 bg-[#EAF6FA] rounded-2xl p-3 border border-[#D4EBF3]">
+                    <span class="w-6 h-6 rounded-full deep-teal text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">5</span>
+                    <div>
+                        <div class="font-extrabold text-[#0F3D52]">Periksa Rekap, PPh 21 &amp; Unduh PDF</div>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Buka <strong>Rekap</strong> untuk melihat tabel <strong>UTAMA | KOREKSI | TOTAL</strong>, atur simulasi <strong>Estimasi Tax PPh 21</strong>, dan tekan <strong>Unduh Rekap PDF</strong>.</p>
+                    </div>
+                </li>
+            </ol>
+
+            <button type="button" onclick="tutupModalPanduan()" class="w-full py-3 rounded-full deep-teal text-white text-xs font-bold shadow-md transition active:scale-[0.98]">
+                Mengerti
+            </button>
+        </div>
+    </div>
+
     <!-- ================= MODAL PROFIL & AKUN ================= -->
     <div id="modalProfil" class="fixed inset-0 bg-[#0F3D52]/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-[28px] p-5 w-full max-w-sm space-y-4 shadow-2xl my-auto">
@@ -946,7 +978,7 @@
                 toastTimer = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2200);
             }
 
-            // Precise TULGP Rate (unrounded when autoCalc is enabled so 167 * 9594500/173 = 9,261,743 exact!)
+            // Precise TULGP Rate (unrounded when autoCalc is enabled so 167 * 9594500/173 = 9,261,743 exact)
             function getEffectiveTulgp() {
                 if (tariffConfig.autoCalc) {
                     return (Number(tariffConfig.upahPokok) || 0) / 173;
@@ -963,8 +995,7 @@
                     dept: 'OT / Workshop',
                     bagian: 'Tool/Die Making',
                     ptkpStatus: 'K3 / PERMANENT',
-                    period: '2026-11',
-                    attendance: { hariKerja: 23, alfa: 1, cuti: 1, itmk: 0, sakit: 0 }
+                    period: '2026-11'
                 };
             }
 
@@ -973,7 +1004,7 @@
                 return {
                     autoCalc: true,
                     upahPokok,
-                    tulgp: upahPokok / 173, // 55459.53757...
+                    tulgp: upahPokok / 173,
                     tulmt: 8160,
                     makanLembur: 15900,
                     transportLembur: 7000,
@@ -984,20 +1015,6 @@
             }
 
             function defaultLedger() {
-                // 22 days, 88 actual hours, 167.00 Jam TUL, 22x Makan (349.800), 22x Transport (154.000)
-                // 18 days Kerja Biasa @ 4h = 72h -> 18 * 7.5 = 135.00 TUL
-                // 2 days Libur Mingguan @ 7h = 14h -> 2 * 14.0 = 28.00 TUL
-                // 2 days Kerja Biasa @ 1h = 2h -> 2 * 1.5 = 3.00 TUL (plus adjust 1 day to reach exact 167.00 TUL & 88h)
-                // Exact math:
-                // 16 days Kerja Biasa @ 4h = 64h -> 16 * 7.5 = 120.00 TUL
-                // 2 days Libur Mingguan @ 7h = 14h -> 2 * 14.0 = 28.00 TUL
-                // 4 days Kerja Biasa @ 2.5h = 10h -> 4 * 4.5 = 18.00 TUL (Total = 88h, 166 TUL)
-                // Better exact combination for 22 days, 88h, 167.00 TUL:
-                // 18 days Kerja Biasa @ 4h = 72h -> 18 * 7.5 = 135.00 TUL
-                // 2 days Libur Mingguan @ 7h = 14h -> 2 * 14.0 = 28.00 TUL
-                // 1 day Libur Mingguan @ 1h = 1h -> 2.00 TUL
-                // 1 day Libur Mingguan @ 1h = 1h -> 2.00 TUL
-                // Total = 22 days, 88h, 135 + 28 + 2 + 2 = 167.00 TUL EXACT!
                 const daily_ot = [
                     { id: 'n01', tanggal: '2026-11-02', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
                     { id: 'n02', tanggal: '2026-11-03', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
@@ -1022,9 +1039,6 @@
                     { id: 'n21', tanggal: '2026-11-24', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
                     { id: 'n22', tanggal: '2026-11-25', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false }
                 ];
-                // Pre-seeded Cross-Month Correction for November 2026 slip
-                // originDate = 2026-10-28, payoutMonth = 2026-11, 2.75h holiday_weekend = 5.50 TUL, 1x Makan (15.900)
-                // GP: 5.50 * (9594500/173) = 305.027 | MT: 5.50 * 8160 = 44.880 | Makan: 15.900 -> Total: 365.807
                 const corrections = [
                     {
                         id: 'k_nov_seed',
@@ -1040,17 +1054,7 @@
                         note: 'Rapel lembur Oktober'
                     }
                 ];
-                return {
-                    daily_ot,
-                    corrections,
-                    regular_allowances: {
-                        transportHarian: 770000,
-                        makanHarian: 15900,
-                        tunjPajak: 724779,
-                        potPajak: 1946136,
-                        thpSlip: 11058613
-                    }
-                };
+                return { daily_ot, corrections };
             }
 
             function hitungJamTUL(jenisHari, jam) {
@@ -1089,7 +1093,6 @@
                 profileMeta = loadJSON(KEY_META, defaultMeta());
                 tariffConfig = loadJSON(KEY_TARIFF, defaultTariff());
                 ledgerEntries = loadJSON(KEY_LEDGER, defaultLedger());
-                // Migrate any legacy correction items without payoutMonth/originDate
                 if (Array.isArray(ledgerEntries.corrections)) {
                     ledgerEntries.corrections = ledgerEntries.corrections.map((c) => ({
                         id: c.id || ('k_' + Date.now()),
@@ -1163,10 +1166,20 @@
                 setText('heroNama', profileMeta.nama);
                 setText('heroSub1', `NPK ${profileMeta.npk} • ${profileMeta.dept}`);
                 setText('heroSub2', `${profileMeta.divisi} • ${profileMeta.bagian}`);
-                setText('metaPtkpBadge', profileMeta.ptkpStatus);
                 muatFoto();
             }
 
+            // Panduan Modal
+            window.bukaModalPanduan = () => {
+                $('modalPanduan').classList.remove('hidden');
+                $('modalPanduan').classList.add('flex');
+            };
+            window.tutupModalPanduan = () => {
+                $('modalPanduan').classList.add('hidden');
+                $('modalPanduan').classList.remove('flex');
+            };
+
+            // Profil Modal
             window.bukaModalProfil = () => {
                 $('profNama').value = profileMeta.nama; $('profNpk').value = profileMeta.npk;
                 $('profDivisi').value = profileMeta.divisi; $('profDept').value = profileMeta.dept;
@@ -1359,9 +1372,13 @@
                     c.classList.toggle('bg-[#EAF6FA]', !act);
                 });
                 const tulgpRate = getEffectiveTulgp();
-                setText('prevUpahTul', fmtRp(Math.round(tul * (tulgpRate + tariffConfig.tulmt))));
-                setText('prevMakanTrans', fmtRp((mkn ? tariffConfig.makanLembur : 0) + (trn ? tariffConfig.transportLembur : 0)));
-                setText('prevNettTambahan', fmtRp((sm ? tariffConfig.shiftMalam : 0) + (hr ? tariffConfig.hariRayaNett : 0)));
+                const upahTul = Math.round(tul * tulgpRate) + Math.round(tul * tariffConfig.tulmt);
+                const makanTrans = (mkn ? tariffConfig.makanLembur : 0) + (trn ? tariffConfig.transportLembur : 0);
+                const nettTambahan = (sm ? tariffConfig.shiftMalam : 0) + (hr ? tariffConfig.hariRayaNett : 0);
+                setText('prevUpahTul', fmtRp(upahTul));
+                setText('prevMakanTrans', fmtRp(makanTrans));
+                setText('prevNettTambahan', fmtRp(nettTambahan));
+                setText('prevTotalHari', fmtRp(upahTul + makanTrans + nettTambahan));
             };
 
             window.simpanLemburTanggal = () => {
@@ -1469,8 +1486,8 @@
                     : getActiveMonthKey();
                 const obj = {
                     id: editId || ('k_' + Date.now()),
-                    payoutMonth, // Saved to the active slip month!
-                    originDate,  // Free across ANY previous month!
+                    payoutMonth,
+                    originDate,
                     dayType,
                     actualHours,
                     tulHours: hitungJamTUL(dayType, actualHours),
@@ -1528,7 +1545,7 @@
                 window.updatePreviewKoreksi();
             };
 
-            // Tariff Controls (No PKB/Pasal/formula text, No Reset Button)
+            // Tariff Controls (Clean, No Reset Button)
             function formatTulgpDisplay(val) {
                 return (Math.round(val * 10) / 10).toString().replace('.', ',');
             }
@@ -1605,15 +1622,12 @@
 
             // Main Render Engine
             function renderSemua() {
-                const t = tariffConfig, p = profileMeta, pj = taxConfig, reg = ledgerEntries.regular_allowances;
+                const t = tariffConfig, p = profileMeta, pj = taxConfig;
                 const activeMonthKey = getActiveMonthKey();
                 const tulgpRate = getEffectiveTulgp();
 
-                // Main Daily OT entries for active month
                 const logsB = ledgerEntries.daily_ot.filter(l => l.tanggal.startsWith(activeMonthKey));
-                // Corrections paid in active month (payoutMonth === activeMonthKey)
                 const korForSlip = ledgerEntries.corrections.filter(k => k.payoutMonth === activeMonthKey);
-                // Corrections displayed in LOG KOREKSI (filtered or all months)
                 const korForList = showAllMonthsKor ? ledgerEntries.corrections : korForSlip;
 
                 setText('countLogAktif', `${logsB.length} hari`);
@@ -1621,12 +1635,18 @@
                 setText('rekapMakanRateBadge', `Makan ${fmtNum(t.makanLembur)}`);
                 setText('korPayoutBadge', `Masuk Slip: ${BULAN[currentMonth]} ${currentYear}`);
 
-                // Render Daily OT List
+                // Render Daily OT List with Daily Total
                 let totalJamU = 0, tulU = 0, mknCntU = 0, trnCntU = 0, smCnt = 0, hrCnt = 0;
                 $('listLogSingkat').innerHTML = logsB.length === 0
                     ? `<div class="bg-white rounded-2xl p-4 text-center text-xs text-slate-400">Belum ada log lembur di bulan ini.</div>`
                     : logsB.map(l => {
                         const tul = hitungJamTUL(l.jenisHari, l.jamAktual);
+                        const dayTotal = Math.round(tul * tulgpRate)
+                            + Math.round(tul * t.tulmt)
+                            + (l.makan ? t.makanLembur : 0)
+                            + (l.transport ? t.transportLembur : 0)
+                            + (l.shiftMalam ? t.shiftMalam : 0)
+                            + (l.hariRaya ? t.hariRayaNett : 0);
                         totalJamU += Number(l.jamAktual) || 0;
                         tulU += tul;
                         if (l.makan) mknCntU++;
@@ -1641,8 +1661,8 @@
                                 <div class="text-[10px] text-slate-500">${lbl}${badges ? ' &bull; ' + badges : ''}</div>
                             </button>
                             <div class="text-right tabular-nums shrink-0 mr-1">
-                                <div class="text-xs font-extrabold">${l.jamAktual} jam</div>
-                                <div class="text-[10px] font-bold text-emerald-700">${fmtJam(tul)} TUL</div>
+                                <div class="text-xs font-extrabold text-emerald-700">${fmtRp(dayTotal)}</div>
+                                <div class="text-[10px] font-semibold text-slate-500">${l.jamAktual}j &bull; ${fmtJam(tul)} TUL</div>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <button type="button" onclick="editLogDariDaftar('${l.tanggal}')" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 flex items-center justify-center" aria-label="Edit log">${EDIT_SVG}</button>
@@ -1651,7 +1671,7 @@
                         </div>`;
                     }).join('');
 
-                // Calculate Correction Totals for Active Slip (payoutMonth === activeMonthKey)
+                // Calculate Correction Totals for Active Slip
                 let tulK = 0, mknCntK = 0, trnCntK = 0;
                 korForSlip.forEach(k => {
                     tulK += Number(k.tulHours !== undefined ? k.tulHours : hitungJamTUL(k.dayType, k.actualHours));
@@ -1733,21 +1753,6 @@
                 setText('r_prUtama', fmtNum(prU)); setText('r_prKor', fmtNum(prK)); setText('r_prTotal', fmtNum(prU + prK));
                 setText('r_bruttoUtama', fmtNum(brutoU)); setText('r_bruttoKor', fmtNum(brutoK)); setText('r_bruttoTotal', fmtNum(brutoTotal));
 
-                // Attendance Summary
-                const att = p.attendance;
-                $('absensiSummaryRow').innerHTML = [
-                    ['Kerja', att.hariKerja], ['Alfa', att.alfa], ['Cuti', att.cuti], ['ITMK', att.itmk], ['Sakit', att.sakit]
-                ].map(([lbl, val]) => `<div class="bg-[#EAF6FA] rounded-xl py-2 px-1 border border-[#D4EBF3]"><div class="font-extrabold text-xs text-[#0F3D52]">${val}</div><div class="text-slate-500">${lbl}</div></div>`).join('');
-
-                // Reguler & THP Tanggal 10
-                const thpLmt = brutoTotal + reg.transportHarian + reg.makanHarian;
-                setText('refTransHarian', fmtRp(reg.transportHarian));
-                setText('refMakanHarian', fmtRp(reg.makanHarian));
-                setText('refThpLmt', fmtRp(thpLmt));
-                setText('refTunjPajak', '+ ' + fmtRp(reg.tunjPajak));
-                setText('refPotPajak', '- ' + fmtRp(reg.potPajak));
-                setText('refThpSlip', fmtRp(thpLmt + reg.tunjPajak - reg.potPajak));
-
                 // Estimasi Tax PPh 21
                 const rate = (Number(pj.rate) || 0) / 100;
                 let tunjPajak = 0, potPajak = 0, nettoAkhir = brutoTotal + totalNettExtra;
@@ -1786,10 +1791,10 @@
                     <tr style="background:#0F3D52;color:#ffffff;font-weight:800;"><td style="padding:9px 8px;">JUMLAH BRUTTO U. LEMBUR</td><td style="text-align:right;padding:9px 8px;">${fmtNum(brutoU)}</td><td style="text-align:right;padding:9px 8px;">${fmtNum(brutoK)}</td><td style="text-align:right;padding:9px 8px;">${fmtNum(brutoTotal)}</td></tr>
                 `;
                 $('pdfTaxBody').innerHTML = `
-                    <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">THP Lembur, Mkn &amp; Trans</td><td style="text-align:right;padding:6px 8px;border-bottom:1px solid #e2e8f0;font-weight:700;">${fmtRp(thpLmt)}</td></tr>
-                    <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">Tunj. Pajak Tgl 10</td><td style="text-align:right;padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#047857;font-weight:700;">+ ${fmtRp(reg.tunjPajak)}</td></tr>
-                    <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">Pot. Pajak Tgl 10</td><td style="text-align:right;padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#e11d48;font-weight:700;">- ${fmtRp(reg.potPajak)}</td></tr>
-                    <tr style="background:#EAF6FA;font-weight:800;"><td style="padding:8px;">THP KARYAWAN (TGL 10)</td><td style="text-align:right;padding:8px;">${fmtRp(thpLmt + reg.tunjPajak - reg.potPajak)}</td></tr>
+                    <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">Total Bruto Lembur (Kena Pajak)</td><td style="text-align:right;padding:6px 8px;border-bottom:1px solid #e2e8f0;font-weight:700;">${fmtRp(brutoTotal)}</td></tr>
+                    <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">Estimasi PPh 21 (${pj.mode === 'grossup' ? 'Gross-Up' : pj.rate + '%'})</td><td style="text-align:right;padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#e11d48;font-weight:700;">- ${fmtRp(potPajak)}</td></tr>
+                    <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">Tambahan Nett (Shift Malam + Hari Raya)</td><td style="text-align:right;padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#047857;font-weight:700;">+ ${fmtRp(totalNettExtra)}</td></tr>
+                    <tr style="background:#EAF6FA;font-weight:800;"><td style="padding:8px;">ESTIMASI NETTO DITERIMA</td><td style="text-align:right;padding:8px;">${fmtRp(nettoAkhir)}</td></tr>
                 `;
             }
 
