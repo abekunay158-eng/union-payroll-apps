@@ -1,0 +1,25 @@
+{
+  "name": "REKAP LEMBUR - Union Payroll Mobile Apps",
+  "short_name": "REKAP LEMBUR",
+  "description": "Aplikasi rekap lembur bulanan, Jam TUL otomatis, koreksi/rapel, dan cetak PDF.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#7FC4DD",
+  "theme_color": "#0F3D52",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
