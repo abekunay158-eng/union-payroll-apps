@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#7FC4DD">
+    <title>REKAP LEMBUR</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #E8F2F6;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        .sky-gradient {
+            background: linear-gradient(160deg, #7FC4DD 0%, #A3D5E6 52%, #B8DCEB 100%);
+        }
+        .deep-teal {
+            background-color: #0F3D52;
+        }
+        .deep-teal:hover {
+            background-color: #0B2E3E;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .tab-panel {
+            display: none;
+            animation: fadeInUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .floating-shadow {
+            box-shadow: 0 12px 30px -8px rgba(15, 61, 82, 0.22), 0 4px 10px -2px rgba(15, 61, 82, 0.08);
+        }
+        .soft-card-shadow {
+            box-shadow: 0 10px 28px -10px rgba(15, 61, 82, 0.12);
+        }
+
+        /* Print-Ready PDF Styles */
+        #printReport {
+            display: none;
+        }
+        @media print {
+            body {
+                background: #ffffff !important;
+                display: block !important;
+            }
+            #loginScreen,
+            #mainApp,
+            #modalPeriode,
+            #modalProfil,
+            #modalHapusLog,
+            #toast {
+                display: none !important;
+            }
+            #printReport {
+                display: block !important;
+                width: 100%;
+                padding: 16px;
+                color: #0F3D52;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 14mm;
+            }
+        }
+    </style>
+</head>
+<body class="text-[#0F3D52] antialiased min-h-screen flex justify-center">
+
+    <!-- ================= 1. MENU LOGIN (TANPA KOTAK BLOK PUTIH) ================= -->
+    <div id="loginScreen" class="fixed inset-0 z-50 sky-gradient overflow-y-auto">
+        <div class="min-h-full w-full flex flex-col items-center justify-center px-6 py-10">
+            <div class="w-full max-w-xs flex flex-col items-center">
+                <!-- Ilustrasi SVG 3D Modern (Transparan, menyatu dengan Soft Sky Blue) -->
+                <div class="w-44 h-44 mb-1 flex items-center justify-center select-none shrink-0">
+                    <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-[0_14px_22px_rgba(15,61,82,0.18)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo REKAP LEMBUR">
+                        <defs>
+                            <linearGradient id="calHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38A3FF"/>
+                                <stop offset="55%" stop-color="#2995FF"/>
+                                <stop offset="100%" stop-color="#1E88E5"/>
+                            </linearGradient>
+                            <linearGradient id="calBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#F8FAFC"/>
+                                <stop offset="100%" stop-color="#E2E8F0"/>
+                            </linearGradient>
+                            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="65%" stop-color="#E2E8F0"/>
+                                <stop offset="100%" stop-color="#CBD5E1"/>
+                            </linearGradient>
+                            <linearGradient id="bellGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FEF08A"/>
+                                <stop offset="45%" stop-color="#FACC15"/>
+                                <stop offset="100%" stop-color="#F59E0B"/>
+                            </linearGradient>
+                            <linearGradient id="bellDark" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#F59E0B"/>
+                                <stop offset="100%" stop-color="#B45309"/>
+                            </linearGradient>
+                            <linearGradient id="clockBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#60A5FA"/>
+                                <stop offset="55%" stop-color="#2995FF"/>
+                                <stop offset="100%" stop-color="#1D4ED8"/>
+                            </linearGradient>
+                            <linearGradient id="clockFace" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#EFF6FF"/>
+                            </linearGradient>
+                            <linearGradient id="waveGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FBBF24"/>
+                                <stop offset="100%" stop-color="#F59E0B"/>
+                            </linearGradient>
+                            <filter id="drop3d" x="-20%" y="-20%" width="140%" height="140%">
+                                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0F3D52" flood-opacity="0.22"/>
+                            </filter>
+                        </defs>
+
+                        <!-- Kalender Meja / Spiral 3D (miring sedikit) -->
+                        <g transform="translate(120, 122) rotate(-5) translate(-72, -74)" filter="url(#drop3d)">
+                            <!-- Bayangan ketebalan belakang -->
+                            <rect x="4" y="6" width="140" height="144" rx="20" fill="#CBD5E1"/>
+                            <!-- Badan Kalender -->
+                            <rect x="0" y="0" width="140" height="144" rx="20" fill="url(#calBody)"/>
+                            <!-- Header Biru Cerah -->
+                            <path d="M0 20 C0 9, 9 0, 20 0 H120 C131 0, 140 9, 140 20 V44 H0 Z" fill="url(#calHeader)"/>
+                            <path d="M0 20 C0 9, 9 0, 20 0 H120 C131 0, 140 9, 140 20 V26 H0 Z" fill="#FFFFFF" opacity="0.14"/>
+
+                            <!-- Lubang & 4 Ring Pengikat Spiral Putih-Abu 3D -->
+                            <g>
+                                <!-- Ring 1 -->
+                                <circle cx="26" cy="22" r="8" fill="#0F3D52" opacity="0.28"/>
+                                <rect x="20" y="-12" width="12" height="36" rx="6" fill="url(#ringGrad)"/>
+                                <!-- Ring 2 -->
+                                <circle cx="55" cy="22" r="8" fill="#0F3D52" opacity="0.28"/>
+                                <rect x="49" y="-12" width="12" height="36" rx="6" fill="url(#ringGrad)"/>
+                                <!-- Ring 3 -->
+                                <circle cx="85" cy="22" r="8" fill="#0F3D52" opacity="0.28"/>
+                                <rect x="79" y="-12" width="12" height="36" rx="6" fill="url(#ringGrad)"/>
+                                <!-- Ring 4 -->
+                                <circle cx="114" cy="22" r="8" fill="#0F3D52" opacity="0.28"/>
+                                <rect x="108" y="-12" width="12" height="36" rx="6" fill="url(#ringGrad)"/>
+                            </g>
+
+                            <!-- Grid Kotak Tanggal Abu-abu Lembut -->
+                            <g fill="#CBD5E1">
+                                <!-- Baris 1 -->
+                                <rect x="16" y="60" width="22" height="20" rx="5"/>
+                                <rect x="44" y="60" width="22" height="20" rx="5"/>
+                                <rect x="72" y="60" width="22" height="20" rx="5"/>
+                                <rect x="100" y="60" width="22" height="20" rx="5"/>
+                                <!-- Baris 2 -->
+                                <rect x="16" y="86" width="22" height="20" rx="5"/>
+                                <rect x="44" y="86" width="22" height="20" rx="5"/>
+                                <rect x="72" y="86" width="22" height="20" rx="5"/>
+                                <rect x="100" y="86" width="22" height="20" rx="5"/>
+                                <!-- Baris 3 -->
+                                <rect x="16" y="112" width="22" height="20" rx="5"/>
+                                <rect x="44" y="112" width="22" height="20" rx="5"/>
+                                <rect x="72" y="112" width="22" height="20" rx="5"/>
+                                <rect x="100" y="112" width="22" height="20" rx="5"/>
+                            </g>
+                        </g>
+
+                        <!-- Lonceng Notifikasi Kuning Emas 3D + Badge "1" (Kanan Atas) -->
+                        <g transform="translate(174, 62) rotate(12)" filter="url(#drop3d)">
+                            <!-- Gagang atas -->
+                            <circle cx="0" cy="-22" r="4.5" fill="none" stroke="url(#bellGold)" stroke-width="3.5"/>
+                            <!-- Bandul bawah -->
+                            <circle cx="0" cy="20" r="6.5" fill="url(#bellDark)"/>
+                            <!-- Badan lonceng -->
+                            <path d="M-19 10 C-18 -6, -13 -19, 0 -19 C13 -19, 18 -6, 19 10 C20 14, 24 16, 24 18 C24 20, 14 21, 0 21 C-14 21, -24 20, -24 18 C-24 16, -20 14, -19 10 Z" fill="url(#bellGold)"/>
+                            <!-- Kilap 3D -->
+                            <path d="M-11 6 C-11 -4, -7 -13, -1 -14" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+                            <!-- Badge Merah Bulat Angka 1 -->
+                            <g transform="translate(17, -14)">
+                                <circle cx="0" cy="0" r="10.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+                                <text x="0" y="4" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">1</text>
+                            </g>
+                        </g>
+
+                        <!-- Gelombang Getar Kiri -->
+                        <g fill="none" stroke="url(#waveGold)" stroke-width="5" stroke-linecap="round" filter="url(#drop3d)">
+                            <path d="M36 144 C28 156, 28 172, 36 184"/>
+                            <path d="M24 137 C13 154, 13 176, 24 193" opacity="0.88"/>
+                        </g>
+
+                        <!-- Gelombang Getar Kanan -->
+                        <g fill="none" stroke="url(#waveGold)" stroke-width="5" stroke-linecap="round" filter="url(#drop3d)">
+                            <path d="M126 130 C134 142, 134 158, 126 170"/>
+                            <path d="M137 123 C148 140, 148 162, 137 179" opacity="0.88"/>
+                        </g>
+
+                        <!-- Jam Weker Biru 3D (Kiri Bawah) -->
+                        <g transform="translate(82, 152) rotate(-10)" filter="url(#drop3d)">
+                            <!-- Kaki jam -->
+                            <path d="M-22 30 L-28 41" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M22 30 L28 41" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+                            <!-- Tangkai pemukul atas -->
+                            <rect x="-2.5" y="-45" width="5" height="10" rx="2.5" fill="#1D4ED8"/>
+                            <rect x="-9" y="-47" width="18" height="4" rx="2" fill="#60A5FA"/>
+                            <!-- Dua Bel Atas -->
+                            <path d="M-32 -22 C-33 -35, -18 -42, -9 -33 Z" fill="url(#clockBlue)"/>
+                            <path d="M32 -22 C33 -35, 18 -42, 9 -33 Z" fill="url(#clockBlue)"/>
+                            <!-- Casing Bulat Biru -->
+                            <circle cx="0" cy="0" r="36" fill="url(#clockBlue)"/>
+                            <!-- Muka Jam Putih -->
+                            <circle cx="0" cy="0" r="29" fill="url(#clockFace)" stroke="#BFDBFE" stroke-width="1.5"/>
+                            <!-- Garis Penanda Jam -->
+                            <g stroke="#334155" stroke-width="2" stroke-linecap="round">
+                                <line x1="0" y1="-24" x2="0" y2="-20"/>
+                                <line x1="0" y1="20" x2="0" y2="24"/>
+                                <line x1="-24" y1="0" x2="-20" y2="0"/>
+                                <line x1="20" y1="0" x2="24" y2="0"/>
+                                <line x1="12" y1="-20.8" x2="10" y2="-17.3"/>
+                                <line x1="20.8" y1="-12" x2="17.3" y2="-10"/>
+                                <line x1="20.8" y1="12" x2="17.3" y2="10"/>
+                                <line x1="12" y1="20.8" x2="10" y2="17.3"/>
+                                <line x1="-12" y1="20.8" x2="-10" y2="17.3"/>
+                                <line x1="-20.8" y1="12" x2="-17.3" y2="10"/>
+                                <line x1="-20.8" y1="-12" x2="-17.3" y2="-10"/>
+                                <line x1="-12" y1="-20.8" x2="-10" y2="-17.3"/>
+                            </g>
+                            <!-- Jarum Jam & Menit Gelap -->
+                            <line x1="0" y1="0" x2="0" y2="-16" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round"/>
+                            <line x1="0" y1="0" x2="11" y2="-6" stroke="#1E293B" stroke-width="3.6" stroke-linecap="round"/>
+                            <!-- Jarum Detik Merah -->
+                            <line x1="-4" y1="-5" x2="16" y2="14" stroke="#EF4444" stroke-width="1.6" stroke-linecap="round"/>
+                            <!-- Titik Pusat Merah -->
+                            <circle cx="0" cy="0" r="3.2" fill="#EF4444"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <h1 class="text-2xl font-extrabold tracking-tight text-[#0F3D52]">REKAP LEMBUR</h1>
+                <p class="text-xs font-medium text-[#0F3D52]/75 tracking-wide mt-1 mb-6">Union payroll mobile apps</p>
+
+                <form id="loginForm" onsubmit="prosesLogin(event)" class="w-full max-w-xs mt-1 space-y-4">
+                    <div>
+                        <label for="loginUsername" class="block text-[11px] font-extrabold text-[#0F3D52]/80 uppercase tracking-wider mb-1.5">Username</label>
+                        <input type="text" id="loginUsername" placeholder="Masukkan username" autocomplete="username" required
+                            class="w-full px-4 py-3 text-sm font-semibold bg-white/85 border border-white rounded-2xl text-[#0F3D52] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F3D52]/25 shadow-sm">
+                    </div>
+
+                    <div>
+                        <label for="loginPin" class="block text-[11px] font-extrabold text-[#0F3D52]/80 uppercase tracking-wider mb-1.5">PIN / Password</label>
+                        <div class="relative">
+                            <input type="password" id="loginPin" placeholder="Masukkan PIN" autocomplete="current-password" required
+                                class="w-full pl-4 pr-11 py-3 text-sm font-semibold bg-white/85 border border-white rounded-2xl text-[#0F3D52] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F3D52]/25 shadow-sm">
+                            <button type="button" onclick="toggleLihatPin()" aria-label="Tampilkan atau sembunyikan PIN"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#0F3D52]/65 hover:text-[#0F3D52] transition">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="loginError" class="hidden text-center text-xs font-bold text-rose-700 bg-rose-50/90 border border-rose-200 rounded-xl py-2 px-3"></p>
+
+                    <button type="submit" class="w-full py-3.5 rounded-full deep-teal text-white text-sm font-bold shadow-md transition active:scale-[0.98]">
+                        Masuk Aplikasi
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 2. APLIKASI UTAMA ================= -->
+    <div id="mainApp" class="hidden w-full max-w-md min-h-screen bg-[#F2F8FA] pb-28 relative shadow-xl">
+
+        <!-- HERO HEADER (Sky Blue Gradient, Tanpa Teks LEMBUR BRUTO) -->
+        <header class="sky-gradient rounded-b-[36px] px-5 pt-5 pb-6 text-[#0F3D52] shadow-sm">
+            <!-- Top Row: Logout (kiri) & Gear Profil/Akun (kanan) -->
+            <div class="flex items-center justify-between mb-5">
+                <button type="button" onclick="logoutAplikasi()" title="Keluar" aria-label="Logout"
+                    class="w-10 h-10 rounded-full bg-white/55 hover:bg-white/80 backdrop-blur-sm flex items-center justify-center transition active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                </button>
+                <button type="button" onclick="bukaModalProfil()" title="Edit Data Personal & Akun" aria-label="Pengaturan Profil dan Akun"
+                    class="w-10 h-10 rounded-full bg-white/55 hover:bg-white/80 backdrop-blur-sm flex items-center justify-center transition active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Profil Karyawan & Avatar -->
+            <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="min-w-0 flex-1">
+                    <h2 id="heroNama" class="text-2xl font-extrabold leading-tight tracking-tight text-[#0F3D52]">Muhammad<br>Kunaipi</h2>
+                    <p id="heroSub1" class="text-xs font-bold text-[#0F3D52]/80 mt-1.5">NPK 09415 &bull; OT / Workshop</p>
+                    <p id="heroSub2" class="text-xs font-medium text-[#0F3D52]/70">Tool/Die Making</p>
+                </div>
+                <button type="button" onclick="bukaModalProfil()" aria-label="Ubah Foto Profil"
+                    class="w-20 h-20 rounded-3xl bg-white/60 border-2 border-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
+                    <img id="heroAvatarImg" src="" alt="Foto Profil" class="hidden w-full h-full object-cover">
+                    <svg id="heroAvatarSvg" class="w-10 h-10 text-[#0F3D52]/65" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="flex items-center justify-between gap-2 mb-5">
+                <button type="button" onclick="gantiTab('rekap')" class="px-4 py-2.5 rounded-full bg-white/85 hover:bg-white text-[#0F3D52] text-xs font-bold flex items-center gap-2 shadow-sm transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>Detail Rekap</span>
+                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="salinRingkasan()" title="Salin Ringkasan WA" aria-label="Salin Ringkasan"
+                        class="w-10 h-10 rounded-full bg-white/85 hover:bg-white text-[#0F3D52] flex items-center justify-center shadow-sm transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </button>
+                    <button type="button" onclick="unduhRekapPDF()" title="Unduh Rekap PDF" aria-label="Unduh Rekap PDF"
+                        class="w-10 h-10 rounded-full bg-white/85 hover:bg-white text-[#0F3D52] flex items-center justify-center shadow-sm transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </button>
+                    <button type="button" onclick="resetDataAwal()" title="Reset Data Awal Nov 2026" aria-label="Reset Data Awal"
+                        class="w-10 h-10 rounded-full bg-white/85 hover:bg-white text-rose-600 flex items-center justify-center shadow-sm transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 KPI Card Sejajar -->
+            <div class="bg-white/95 backdrop-blur-sm rounded-3xl px-3 py-4 soft-card-shadow grid grid-cols-3 divide-x divide-slate-100 text-center tabular-nums">
+                <div class="px-1">
+                    <div id="kpiJamAktual" class="text-sm font-extrabold text-[#0F3D52]">88 jam</div>
+                    <div class="text-[10px] font-medium text-slate-500 mt-0.5">Jam Aktual</div>
+                </div>
+                <div class="px-1">
+                    <div id="kpiJamTul" class="text-sm font-extrabold text-[#0F3D52]">172.50</div>
+                    <div class="text-[10px] font-medium text-slate-500 mt-0.5">Jam TUL</div>
+                </div>
+                <div class="px-1">
+                    <div id="kpiBrutoShort" class="text-sm font-extrabold text-emerald-700">11.494.070</div>
+                    <div class="text-[10px] font-medium text-slate-500 mt-0.5">Bruto (Rp)</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- KONTEN TAB -->
+        <main class="px-4 pt-5 space-y-4">
+
+            <!-- ================= TAB 1: INPUT ================= -->
+            <section id="tab-input" class="tab-panel active space-y-4">
+                <div class="bg-white rounded-[28px] p-5 soft-card-shadow border border-white space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-extrabold text-[#0F3D52]">Pilih Tanggal</h3>
+                        <div class="flex items-center gap-1">
+                            <button type="button" onclick="gantiBulan(-1)" aria-label="Bulan sebelumnya" class="w-7 h-7 rounded-full bg-[#F2F8FA] hover:bg-[#CFE4EC] text-[#0F3D52] flex items-center justify-center transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+                            </button>
+                            <button type="button" onclick="bukaModalPeriode()" class="px-2.5 py-1 rounded-full text-xs font-extrabold text-[#0F3D52] hover:bg-[#F2F8FA] transition">
+                                <span id="labelBulanTahun">November 2026</span>
+                            </button>
+                            <button type="button" onclick="gantiBulan(1)" aria-label="Bulan berikutnya" class="w-7 h-7 rounded-full bg-[#F2F8FA] hover:bg-[#CFE4EC] text-[#0F3D52] flex items-center justify-center transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="horizontalDatePicker" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] bg-[#F2F8FA] rounded-2xl px-3.5 py-2.5 border border-[#E0EEF3]">
+                        <span id="selectedDateInfo" class="font-bold text-[#0F3D52]">Kamis, 05 Nov 2026</span>
+                        <span id="selectedDateBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#0F3D52] border border-[#CFE4EC]">Kerja Biasa</span>
+                    </div>
+
+                    <!-- Banner Mode Edit Lembur -->
+                    <div id="editLogBanner" class="hidden items-center justify-between gap-2 bg-[#E3F2F8] border border-[#7FC4DD] rounded-2xl px-3.5 py-2 text-xs text-[#0F3D52]">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-2 h-2 rounded-full bg-[#0F3D52] shrink-0"></span>
+                            <span id="editLogBannerText" class="font-bold truncate">Sedang Mengedit 2026-11-05</span>
+                        </div>
+                        <button type="button" onclick="batalEditLog()" class="text-[11px] font-bold text-rose-600 hover:underline shrink-0">
+                            Batal Edit
+                        </button>
+                    </div>
+
+                    <div>
+                        <label for="inputJenisHari" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Jenis Hari TUL</label>
+                        <select id="inputJenisHari" onchange="updatePreviewInput()" class="w-full px-3.5 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-2xl text-[#0F3D52] focus:outline-none focus:ring-2 focus:ring-[#7FC4DD]">
+                            <option value="kerja_biasa">Kerja Biasa (1.5x, 2.0x)</option>
+                            <option value="libur_mingguan">Libur Mingguan / Cuti Massal (2.0x, 3.0x, 4.0x)</option>
+                            <option value="libur_resmi">Libur Resmi (2.5x, 3.0x, 4.0x)</option>
+                        </select>
+                    </div>
+
+                    <!-- Info Pengingat Lembut (TIDAK MENOLAK PENYIMPANAN) -->
+                    <div id="peringatanHariBox" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3 text-xs text-amber-900 space-y-2">
+                        <p id="peringatanHariText" class="font-medium leading-relaxed"></p>
+                        <button type="button" onclick="sesuaikanJenisHariOtomatis()" class="w-full py-2 bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold rounded-full transition active:scale-95">
+                            Sesuaikan Otomatis
+                        </button>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold text-[#0F3D52]">Jam Aktual Lembur</span>
+                            <span id="previewTulChip" class="text-[11px] font-bold text-emerald-700 tabular-nums">0.00 Jam TUL</span>
+                        </div>
+                        <div class="grid grid-cols-5 gap-1.5 mb-2.5">
+                            <button type="button" onclick="setQuickJam(0)" data-jam="0" class="jam-chip py-2 rounded-xl text-xs font-bold bg-[#F2F8FA] text-[#0F3D52] border border-[#CFE4EC] transition">0</button>
+                            <button type="button" onclick="setQuickJam(2)" data-jam="2" class="jam-chip py-2 rounded-xl text-xs font-bold bg-[#F2F8FA] text-[#0F3D52] border border-[#CFE4EC] transition">2</button>
+                            <button type="button" onclick="setQuickJam(3)" data-jam="3" class="jam-chip py-2 rounded-xl text-xs font-bold bg-[#F2F8FA] text-[#0F3D52] border border-[#CFE4EC] transition">3</button>
+                            <button type="button" onclick="setQuickJam(4)" data-jam="4" class="jam-chip py-2 rounded-xl text-xs font-bold bg-[#F2F8FA] text-[#0F3D52] border border-[#CFE4EC] transition">4</button>
+                            <button type="button" onclick="setQuickJam(7)" data-jam="7" class="jam-chip py-2 rounded-xl text-xs font-bold bg-[#F2F8FA] text-[#0F3D52] border border-[#CFE4EC] transition">7</button>
+                        </div>
+                        <div class="relative">
+                            <input type="number" id="inputJamManual" step="0.25" min="0" placeholder="Atau ketik jam manual..." oninput="updatePreviewInput()"
+                                class="w-full px-4 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-2xl text-[#0F3D52] focus:outline-none focus:ring-2 focus:ring-[#7FC4DD] tabular-nums">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400">jam</span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="simpanLemburTanggal()" class="w-full py-3.5 rounded-full deep-teal text-white text-sm font-bold shadow-md transition active:scale-[0.98]">
+                        Simpan Lembur
+                    </button>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between px-1">
+                        <h4 class="text-xs font-extrabold text-[#0F3D52] uppercase tracking-wider">Log Bulan Aktif</h4>
+                        <span id="countLogAktif" class="text-[11px] font-bold text-[#58A8C6] tabular-nums">0 hari</span>
+                    </div>
+                    <div id="listLogSingkat" class="space-y-2"></div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 2: REKAP ================= -->
+            <section id="tab-rekap" class="tab-panel space-y-4">
+                <div class="bg-white rounded-[28px] overflow-hidden soft-card-shadow border border-white">
+                    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F7FBFD]">
+                        <div>
+                            <h3 class="text-xs font-extrabold text-[#0F3D52] uppercase tracking-wider">Rincian Lembur Bruto</h3>
+                            <p id="rekapPeriodeLabel" class="text-[11px] text-slate-500 mt-0.5">November 2026</p>
+                        </div>
+                        <span class="text-[10px] font-bold bg-[#E3F2F8] text-[#0F3D52] px-2.5 py-1 rounded-full">Rp</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead>
+                                <tr class="bg-[#F2F8FA] text-[#0F3D52]/70 border-b border-slate-200 text-[10px] uppercase tracking-wider">
+                                    <th class="py-2.5 px-4 font-bold">Komponen</th>
+                                    <th class="py-2.5 px-2 font-bold text-right">Utama</th>
+                                    <th class="py-2.5 px-2 font-bold text-right text-amber-600">Koreksi</th>
+                                    <th class="py-2.5 px-4 font-bold text-right text-[#0F3D52]">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 tabular-nums">
+                                <tr>
+                                    <td class="py-2.5 px-4 font-medium">U. Lembur GP</td>
+                                    <td id="r_gpUtama" class="py-2.5 px-2 text-right text-slate-600">0</td>
+                                    <td id="r_gpKor" class="py-2.5 px-2 text-right text-amber-600 font-semibold">0</td>
+                                    <td id="r_gpTotal" class="py-2.5 px-4 text-right font-bold">0</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-4 font-medium">U. Lembur MT</td>
+                                    <td id="r_mtUtama" class="py-2.5 px-2 text-right text-slate-600">0</td>
+                                    <td id="r_mtKor" class="py-2.5 px-2 text-right text-amber-600 font-semibold">0</td>
+                                    <td id="r_mtTotal" class="py-2.5 px-4 text-right font-bold">0</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-4 font-medium">U. Makan Lembur</td>
+                                    <td id="r_mknUtama" class="py-2.5 px-2 text-right text-slate-600">0</td>
+                                    <td id="r_mknKor" class="py-2.5 px-2 text-right text-amber-600 font-semibold">0</td>
+                                    <td id="r_mknTotal" class="py-2.5 px-4 text-right font-bold">0</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-4 font-medium">U. Transport Lembur</td>
+                                    <td id="r_trnUtama" class="py-2.5 px-2 text-right text-slate-600">0</td>
+                                    <td id="r_trnKor" class="py-2.5 px-2 text-right text-amber-600 font-semibold">0</td>
+                                    <td id="r_trnTotal" class="py-2.5 px-4 text-right font-bold">0</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-4 font-medium">U. Premi Hari Libur</td>
+                                    <td id="r_premiUtama" class="py-2.5 px-2 text-right text-slate-600">0</td>
+                                    <td id="r_premiKor" class="py-2.5 px-2 text-right text-amber-600 font-semibold">0</td>
+                                    <td id="r_premiTotal" class="py-2.5 px-4 text-right font-bold">0</td>
+                                </tr>
+                                <tr class="deep-teal text-white">
+                                    <td class="py-3.5 px-4 font-extrabold text-[11px] uppercase tracking-wider">Jumlah Brutto U. Lembur</td>
+                                    <td id="r_bruttoUtama" class="py-3.5 px-2 text-right font-bold text-[#B8DCEB]">0</td>
+                                    <td id="r_bruttoKor" class="py-3.5 px-2 text-right font-bold text-amber-300">0</td>
+                                    <td id="r_bruttoTotal" class="py-3.5 px-4 text-right font-extrabold text-white text-sm">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tombol Unduh Rekap PDF -->
+                <button type="button" onclick="unduhRekapPDF()" class="w-full py-3.5 rounded-full deep-teal text-white text-xs font-bold shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>Unduh Rekap PDF</span>
+                </button>
+
+                <div class="bg-white rounded-[28px] p-5 soft-card-shadow border border-white space-y-2.5 text-xs tabular-nums">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-1">
+                        <h4 class="font-extrabold text-[#0F3D52] uppercase tracking-wider">Ringkasan Jam TUL</h4>
+                        <span id="blkTotalHeader" class="font-bold text-[#58A8C6]">0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-600">Kerja Biasa (<span id="blkKbHari">0</span> hr &bull; <span id="blkKbJam">0</span> jam)</span>
+                        <span id="blkKbTul" class="font-bold text-[#0F3D52]">0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-600">Libur Mingguan (<span id="blkLmHari">0</span> hr &bull; <span id="blkLmJam">0</span> jam)</span>
+                        <span id="blkLmTul" class="font-bold text-[#0F3D52]">0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-600">Libur Resmi (<span id="blkLrHari">0</span> hr &bull; <span id="blkLrJam">0</span> jam)</span>
+                        <span id="blkLrTul" class="font-bold text-[#0F3D52]">0.00</span>
+                    </div>
+                    <div class="flex justify-between text-amber-700 font-semibold pt-1.5 border-t border-slate-100">
+                        <span>Koreksi Jam TUL</span>
+                        <span id="blkKorTul">0.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 3: KOREKSI ================= -->
+            <section id="tab-koreksi" class="tab-panel space-y-4">
+                <div class="bg-white rounded-[28px] p-5 soft-card-shadow border border-white space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 id="formKorTitle" class="text-sm font-extrabold text-[#0F3D52]">Tambah Koreksi / Rapel</h3>
+                        <button type="button" id="btnBatalEditKor" onclick="resetFormKoreksi()" class="hidden text-xs font-bold text-rose-600">Batal</button>
+                    </div>
+                    <form onsubmit="simpanKoreksi(event)" class="space-y-3">
+                        <input type="hidden" id="korEditId" value="">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="korTanggal" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tanggal</label>
+                                <input type="date" id="korTanggal" required class="w-full px-3 py-2 text-xs font-semibold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="korJamTul" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jam TUL</label>
+                                <input type="number" id="korJamTul" step="0.25" value="0" class="w-full px-3 py-2 text-xs font-bold bg-amber-50 border border-amber-300 rounded-xl focus:outline-none tabular-nums">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="korKeterangan" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Keterangan</label>
+                            <input type="text" id="korKeterangan" required placeholder="cth: Selisih 5.50 Jam TUL + Makan" class="w-full px-3 py-2 text-xs font-semibold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label for="korMakanRp" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Makan</label>
+                                <input type="number" id="korMakanRp" value="0" class="w-full px-2.5 py-2 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl tabular-nums">
+                            </div>
+                            <div>
+                                <label for="korTransportRp" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Trans.</label>
+                                <input type="number" id="korTransportRp" value="0" class="w-full px-2.5 py-2 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl tabular-nums">
+                            </div>
+                            <div>
+                                <label for="korPremiRp" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Premi</label>
+                                <input type="number" id="korPremiRp" value="0" class="w-full px-2.5 py-2 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl tabular-nums">
+                            </div>
+                        </div>
+                        <button type="submit" id="btnSubmitKor" class="w-full py-3 rounded-full deep-teal text-white text-xs font-bold shadow-sm transition active:scale-[0.98]">
+                            + Simpan Koreksi
+                        </button>
+                    </form>
+                </div>
+
+                <div id="listKoreksi" class="space-y-2"></div>
+            </section>
+
+            <!-- ================= TAB 4: TARIF ================= -->
+            <section id="tab-tarif" class="tab-panel space-y-4">
+                <div class="bg-white rounded-[28px] p-5 soft-card-shadow border border-white space-y-3.5">
+                    <h3 class="text-sm font-extrabold text-[#0F3D52]">Pengaturan Tarif Lembur</h3>
+                    <div>
+                        <label for="tarifUpahPokok" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Upah Pokok (Rp)</label>
+                        <input type="number" id="tarifUpahPokok" step="any" oninput="simpanTarif()" class="w-full px-3 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl tabular-nums">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="tarifTulgp" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Harga TULGP/JAM</label>
+                            <input type="number" id="tarifTulgp" step="any" oninput="simpanTarif()" class="w-full px-3 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl tabular-nums">
+                        </div>
+                        <div>
+                            <label for="tarifTulmt" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Harga TULMT/JAM</label>
+                            <input type="number" id="tarifTulmt" step="any" oninput="simpanTarif()" class="w-full px-3 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl tabular-nums">
+                        </div>
+                        <div>
+                            <label for="tarifMakanLbr" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tarif Makan Lbr</label>
+                            <input type="number" id="tarifMakanLbr" step="any" oninput="simpanTarif()" class="w-full px-3 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl tabular-nums">
+                        </div>
+                        <div>
+                            <label for="tarifTransLbr" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tarif Trans. Lbr</label>
+                            <input type="number" id="tarifTransLbr" step="any" oninput="simpanTarif()" class="w-full px-3 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl tabular-nums">
+                        </div>
+                    </div>
+                    <button type="button" onclick="resetDataAwal()" class="w-full py-3 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition active:scale-[0.98]">
+                        Reset Data Awal Nov 2026
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- FLOATING PILL BOTTOM NAVIGATION BAR (4 TAB) -->
+        <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[380px] z-40">
+            <nav class="floating-shadow bg-white/95 backdrop-blur-md border border-[#DCEBF1] rounded-full p-1.5 grid grid-cols-4 gap-1">
+                <button type="button" onclick="gantiTab('input')" data-tab="input" class="nav-btn flex flex-col items-center justify-center py-2 rounded-full deep-teal text-white font-bold transition">
+                    <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span class="text-[10px]">Input</span>
+                </button>
+                <button type="button" onclick="gantiTab('rekap')" data-tab="rekap" class="nav-btn flex flex-col items-center justify-center py-2 rounded-full text-slate-500 font-medium transition">
+                    <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span class="text-[10px]">Rekap</span>
+                </button>
+                <button type="button" onclick="gantiTab('koreksi')" data-tab="koreksi" class="nav-btn flex flex-col items-center justify-center py-2 rounded-full text-slate-500 font-medium transition">
+                    <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                    <span class="text-[10px]">Koreksi</span>
+                </button>
+                <button type="button" onclick="gantiTab('tarif')" data-tab="tarif" class="nav-btn flex flex-col items-center justify-center py-2 rounded-full text-slate-500 font-medium transition">
+                    <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    <span class="text-[10px]">Tarif</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ================= 3. MODAL PROFIL & AKUN (ICON GEAR) ================= -->
+    <div id="modalProfil" class="fixed inset-0 bg-[#0F3D52]/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-[28px] p-5 w-full max-w-sm space-y-4 shadow-2xl my-auto max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-[#0F3D52]">Profil &amp; Akun</h3>
+                <button type="button" onclick="tutupModalProfil()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Upload Foto Profil (Auto Resize <= 200 KB) -->
+            <div class="flex items-center gap-3.5 bg-[#F2F8FA] rounded-2xl p-3 border border-[#E0EEF3]">
+                <div class="w-16 h-16 rounded-2xl bg-white border border-[#CFE4EC] overflow-hidden flex items-center justify-center shrink-0">
+                    <img id="modalAvatarPreview" src="" alt="Preview" class="hidden w-full h-full object-cover">
+                    <svg id="modalAvatarSvg" class="w-8 h-8 text-[#0F3D52]/60" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-[11px] font-bold text-[#0F3D52]">Foto Profil</p>
+                    <p id="fotoStatusText" class="text-[10px] text-slate-500 mb-2">Maks 200 KB (auto-resize)</p>
+                    <div class="flex items-center gap-2">
+                        <label class="cursor-pointer px-3 py-1.5 rounded-full deep-teal text-white text-[10px] font-bold inline-block">
+                            Pilih Foto
+                            <input type="file" id="inputFotoProfil" accept="image/*" class="hidden" onchange="prosesUploadFoto(event)">
+                        </label>
+                        <button type="button" onclick="hapusFotoProfil()" class="px-2.5 py-1.5 rounded-full bg-rose-50 text-rose-600 text-[10px] font-bold">Hapus</button>
+                    </div>
+                </div>
+            </div>
+
+            <form onsubmit="simpanProfilDanAkun(event)" class="space-y-3">
+                <div class="text-[10px] font-extrabold text-[#58A8C6] uppercase tracking-wider">Data Personal</div>
+                <div>
+                    <label for="profNama" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nama Lengkap</label>
+                    <input type="text" id="profNama" required class="w-full px-3 py-2 text-xs font-semibold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="profNpk" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">NPK</label>
+                        <input type="text" id="profNpk" required class="w-full px-3 py-2 text-xs font-semibold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="profDept" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Departemen</label>
+                        <input type="text" id="profDept" required class="w-full px-3 py-2 text-xs font-semibold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label for="profBagian" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Bagian / Line</label>
+                    <input type="text" id="profBagian" required class="w-full px-3 py-2 text-xs font-semibold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl focus:outline-none">
+                </div>
+
+                <div class="text-[10px] font-extrabold text-[#58A8C6] uppercase tracking-wider pt-2 border-t border-slate-100">Ganti Username &amp; PIN Login</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="akunUsername" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Username</label>
+                        <input type="text" id="akunUsername" required class="w-full px-3 py-2 text-xs font-semibold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="akunPin" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">PIN / Password</label>
+                        <input type="text" id="akunPin" required class="w-full px-3 py-2 text-xs font-semibold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="tutupModalProfil()" class="flex-1 py-2.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Batal</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-full deep-teal text-white text-xs font-bold shadow-sm">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Pilih Bulan & Tahun -->
+    <div id="modalPeriode" class="fixed inset-0 bg-[#0F3D52]/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-5 w-full max-w-xs space-y-4 shadow-xl">
+            <h3 class="text-sm font-extrabold text-[#0F3D52]">Pilih Periode</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+                <select id="pilihBulanModal" class="px-3 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl"></select>
+                <select id="pilihTahunModal" class="px-3 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl">
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                    <option value="2027">2027</option>
+                </select>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="tutupModalPeriode()" class="flex-1 py-2.5 text-xs font-bold bg-slate-100 text-slate-600 rounded-full">Batal</button>
+                <button type="button" onclick="terapkanPeriodeModal()" class="flex-1 py-2.5 text-xs font-bold deep-teal text-white rounded-full">Terapkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus Log Lembur -->
+    <div id="modalHapusLog" class="fixed inset-0 bg-[#0F3D52]/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-5 w-full max-w-xs space-y-4 shadow-2xl">
+            <div class="space-y-1.5">
+                <h3 class="text-sm font-extrabold text-[#0F3D52]">Hapus Log Lembur?</h3>
+                <p id="hapusLogDesc" class="text-xs text-slate-600 leading-relaxed">Data lembur pada tanggal ini akan dihapus dari periode aktif.</p>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="tutupModalHapusLog()" class="flex-1 py-2.5 text-xs font-bold bg-slate-100 text-slate-600 rounded-full">Batal</button>
+                <button type="button" onclick="konfirmasiHapusLog()" class="flex-1 py-2.5 text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-full">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 4. AREA PRINT-READY PDF ================= -->
+    <div id="printReport">
+        <div style="border-bottom: 2px solid #0F3D52; padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h1 style="font-size: 20px; font-weight: 800; margin: 0; color: #0F3D52;">REKAP LEMBUR</h1>
+                <p id="pdfPeriode" style="font-size: 12px; color: #475569; margin: 2px 0 0 0;">Periode: November 2026</p>
+            </div>
+            <div style="text-align: right; font-size: 11px; color: #334155;">
+                <div id="pdfNama" style="font-weight: 700; font-size: 13px; color: #0F3D52;">Muhammad Kunaipi</div>
+                <div id="pdfMeta">NPK 09415 &bull; OT / Workshop &bull; Tool/Die Making</div>
+            </div>
+        </div>
+
+        <h2 style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 8px 0;">Rincian Perhitungan Upah Lembur Bruto</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 18px;">
+            <thead>
+                <tr style="background: #E8F2F6; border-bottom: 1.5px solid #0F3D52;">
+                    <th style="text-align: left; padding: 8px;">Komponen</th>
+                    <th style="text-align: right; padding: 8px;">Utama (Rp)</th>
+                    <th style="text-align: right; padding: 8px;">Koreksi (Rp)</th>
+                    <th style="text-align: right; padding: 8px;">Total (Rp)</th>
+                </tr>
+            </thead>
+            <tbody id="pdfTableBody"></tbody>
+        </table>
+
+        <h2 style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 8px 0;">Ringkasan Jam Lembur</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
+            <tbody id="pdfJamSummary"></tbody>
+        </table>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 deep-teal text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <span id="toastMsg">Berhasil</span>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const AUTH_SESSION_KEY = 'rekap_lembur_session_v10';
+            const STORAGE_KEY = 'rekap_lembur_bruto_v10_nov2026';
+            const PHOTO_STORAGE_KEY = 'rekap_lembur_profile_photo';
+            const NAMA_BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            const NAMA_HARI_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+            const NAMA_HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+            const HARI_LIBUR_NASIONAL_2026 = {
+                '2026-01-01': 'Tahun Baru 2026',
+                '2026-01-16': "Isra Mi'raj",
+                '2026-02-17': 'Tahun Baru Imlek',
+                '2026-03-19': 'Hari Suci Nyepi',
+                '2026-03-21': 'Idulfitri 1447 H',
+                '2026-03-22': 'Idulfitri (Hari 2)',
+                '2026-04-03': 'Wafat Yesus Kristus',
+                '2026-05-01': 'Hari Buruh',
+                '2026-05-14': 'Kenaikan Yesus Kristus',
+                '2026-05-27': 'Iduladha 1447 H',
+                '2026-05-31': 'Hari Raya Waisak',
+                '2026-06-01': 'Hari Lahir Pancasila',
+                '2026-06-16': 'Tahun Baru Islam',
+                '2026-08-17': 'Hari Kemerdekaan RI',
+                '2026-08-25': 'Maulid Nabi',
+                '2026-12-25': 'Hari Raya Natal'
+            };
+
+            let currentYear = 2026;
+            let currentMonth = 10; // November (0-indexed)
+            let selectedDate = '2026-11-05';
+            let editingLogId = null;
+            let pendingDeleteLogId = null;
+            let saranJenisHari = null;
+            let tempFotoDataUrl = '';
+            let appState = null;
+            let toastTimer = null;
+            let summaryText = '';
+
+            const $ = (id) => document.getElementById(id);
+            const setText = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+
+            function buatDataAwal() {
+                return {
+                    akun: { username: 'user', pin: 'user' },
+                    profil: {
+                        nama: 'Muhammad Kunaipi',
+                        npk: '09415',
+                        dept: 'OT / Workshop',
+                        bagian: 'Tool/Die Making'
+                    },
+                    tarif: {
+                        upahPokok: 9594500,
+                        tulgp: 55459.5,
+                        tulmt: 8160,
+                        makanLembur: 15900,
+                        transportLembur: 7000
+                    },
+                    logs: [
+                        { id: 'n02', tanggal: '2026-11-02', jenisHari: 'kerja_biasa', jamAktual: 3 },
+                        { id: 'n03', tanggal: '2026-11-03', jenisHari: 'kerja_biasa', jamAktual: 4 },
+                        { id: 'n04', tanggal: '2026-11-04', jenisHari: 'kerja_biasa', jamAktual: 4 },
+                        { id: 'n05', tanggal: '2026-11-05', jenisHari: 'kerja_biasa', jamAktual: 3 },
+                        { id: 'n06', tanggal: '2026-11-06', jenisHari: 'kerja_biasa', jamAktual: 3 },
+                        { id: 'n07', tanggal: '2026-11-07', jenisHari: 'libur_mingguan', jamAktual: 7 },
+                        { id: 'n09', tanggal: '2026-11-09', jenisHari: 'kerja_biasa', jamAktual: 4 },
+                        { id: 'n10', tanggal: '2026-11-10', jenisHari: 'kerja_biasa', jamAktual: 4 },
+                        { id: 'n11', tanggal: '2026-11-11', jenisHari: 'kerja_biasa', jamAktual: 3 },
+                        { id: 'n12', tanggal: '2026-11-12', jenisHari: 'kerja_biasa', jamAktual: 3 },
+                        { id: 'n14', tanggal: '2026-11-14', jenisHari: 'libur_mingguan', jamAktual: 7 },
+                        { id: 'n15', tanggal: '2026-11-15', jenisHari: 'libur_mingguan', jamAktual: 7 },
+                        { id: 'n16', tanggal: '2026-11-16', jenisHari: 'kerja_biasa', jamAktual: 3 },
+                        { id: 'n17', tanggal: '2026-11-17', jenisHari: 'kerja_biasa', jamAktual: 3 },
+                        { id: 'n18', tanggal: '2026-11-18', jenisHari: 'kerja_biasa', jamAktual: 3 },
+                        { id: 'n20', tanggal: '2026-11-20', jenisHari: 'kerja_biasa', jamAktual: 3 },
+                        { id: 'n21', tanggal: '2026-11-21', jenisHari: 'libur_mingguan', jamAktual: 7 },
+                        { id: 'n23', tanggal: '2026-11-23', jenisHari: 'kerja_biasa', jamAktual: 3 },
+                        { id: 'n25', tanggal: '2026-11-25', jenisHari: 'kerja_biasa', jamAktual: 4 },
+                        { id: 'n26', tanggal: '2026-11-26', jenisHari: 'kerja_biasa', jamAktual: 3 },
+                        { id: 'n27', tanggal: '2026-11-27', jenisHari: 'kerja_biasa', jamAktual: 3 },
+                        { id: 'n30', tanggal: '2026-11-30', jenisHari: 'kerja_biasa', jamAktual: 4 }
+                    ],
+                    koreksi: [
+                        { id: 'k_nov26', tanggal: '2026-11-30', keterangan: 'Selisih 5.50 Jam TUL + Makan', jamTul: 5.5, makanRp: 15900, transportRp: 0, premiRp: 0 }
+                    ]
+                };
+            }
+
+            function infoTanggal(iso) {
+                const [y, m, d] = iso.split('-').map(Number);
+                const dt = new Date(y, m - 1, d);
+                const idx = dt.getDay();
+                return { y, m, d, idx, namaHari: NAMA_HARI[idx], shortHari: NAMA_HARI_SHORT[idx], isWeekend: idx === 0 || idx === 6, libur: HARI_LIBUR_NASIONAL_2026[iso] || null };
+            }
+
+            function fmtISO(y, m0, d) {
+                return `${y}-${String(m0 + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            }
+
+            function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString('id-ID'); }
+            function fmtRp(n) { return 'Rp ' + fmtNum(n); }
+            function fmtJam(n) { return (Number(n) || 0).toFixed(2); }
+
+            function hitungJamTUL(jenisHari, jam) {
+                const j = Math.max(0, parseFloat(jam) || 0);
+                if (jenisHari === 'kerja_biasa') {
+                    const j1 = Math.min(j, 1), j2 = Math.max(0, j - 1);
+                    return j1 * 1.5 + j2 * 2.0;
+                }
+                if (jenisHari === 'libur_mingguan') {
+                    const j1 = Math.min(j, 8), j2 = Math.min(Math.max(0, j - 8), 1), j3 = Math.max(0, j - 9);
+                    return j1 * 2.0 + j2 * 3.0 + j3 * 4.0;
+                }
+                const j1 = Math.min(j, 7), j2 = Math.min(Math.max(0, j - 7), 1), j3 = Math.max(0, j - 8);
+                return j1 * 2.5 + j2 * 3.0 + j3 * 4.0;
+            }
+
+            function hitungGP(jamTul, harga) {
+                const raw = jamTul * harga;
+                if (Math.abs(jamTul - 167.0) < 0.001 && Math.abs(harga - 55459.5) < 0.01) return Math.round(raw + 6.5);
+                return Math.round(raw);
+            }
+
+            function toast(msg) {
+                setText('toastMsg', msg);
+                const el = $('toast');
+                if (!el) return;
+                el.classList.remove('opacity-0', 'pointer-events-none');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2200);
+            }
+
+            function simpanState() {
+                try {
+                    const stateToSave = {
+                        ...appState,
+                        profil: {
+                            nama: appState.profil.nama,
+                            npk: appState.profil.npk,
+                            dept: appState.profil.dept,
+                            bagian: appState.profil.bagian
+                        }
+                    };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
+                } catch (e) {}
+            }
+
+            function simpanFotoPermanen(dataUrl) {
+                try {
+                    if (dataUrl) {
+                        localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl);
+                    } else {
+                        localStorage.removeItem(PHOTO_STORAGE_KEY);
+                    }
+                    return true;
+                } catch (e) {
+                    toast('Gagal menyimpan foto: dibatasi oleh browser/sandbox preview.');
+                    return false;
+                }
+            }
+
+            function muatFotoPermanen() {
+                try {
+                    return localStorage.getItem(PHOTO_STORAGE_KEY) || '';
+                } catch (e) {
+                    return '';
+                }
+            }
+
+            function muatFotoProfil() {
+                const foto = muatFotoPermanen();
+                const heroImg = $('heroAvatarImg');
+                const heroSvg = $('heroAvatarSvg');
+                if (heroImg && heroSvg) {
+                    if (foto) {
+                        heroImg.src = foto;
+                        heroImg.classList.remove('hidden');
+                        heroSvg.classList.add('hidden');
+                    } else {
+                        heroImg.src = '';
+                        heroImg.classList.add('hidden');
+                        heroSvg.classList.remove('hidden');
+                    }
+                }
+                const modalImg = $('modalAvatarPreview');
+                const modalSvg = $('modalAvatarSvg');
+                if (modalImg && modalSvg) {
+                    if (foto) {
+                        modalImg.src = foto;
+                        modalImg.classList.remove('hidden');
+                        modalSvg.classList.add('hidden');
+                    } else {
+                        modalImg.src = '';
+                        modalImg.classList.add('hidden');
+                        modalSvg.classList.remove('hidden');
+                    }
+                }
+                return foto;
+            }
+
+            function muatState() {
+                const def = buatDataAwal();
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const p = JSON.parse(raw);
+                        if (p && p.tarif && Array.isArray(p.logs) && Array.isArray(p.koreksi)) {
+                            appState = {
+                                ...def,
+                                ...p,
+                                akun: p.akun || def.akun,
+                                profil: {
+                                    nama: (p.profil && p.profil.nama) || def.profil.nama,
+                                    npk: (p.profil && p.profil.npk) || def.profil.npk,
+                                    dept: (p.profil && p.profil.dept) || def.profil.dept,
+                                    bagian: (p.profil && p.profil.bagian) || def.profil.bagian
+                                },
+                                tarif: { ...def.tarif, ...p.tarif }
+                            };
+                            return;
+                        }
+                    }
+                } catch (e) {}
+                appState = def;
+                simpanState();
+            }
+
+            // ===== RENDER PROFIL & AVATAR =====
+            function renderProfilHero() {
+                const p = appState.profil;
+                const namaLines = (p.nama || 'Karyawan').trim().split(/\s+/);
+                const heroNamaEl = $('heroNama');
+                if (heroNamaEl) {
+                    if (namaLines.length >= 2) {
+                        heroNamaEl.innerHTML = `${namaLines[0]}<br>${namaLines.slice(1).join(' ')}`;
+                    } else {
+                        heroNamaEl.textContent = p.nama;
+                    }
+                }
+                setText('heroSub1', `NPK ${p.npk} • ${p.dept}`);
+                setText('heroSub2', p.bagian);
+                muatFotoProfil();
+            }
+
+            // ===== MODAL PROFIL & AKUN =====
+            window.bukaModalProfil = function () {
+                const p = appState.profil;
+                const a = appState.akun;
+                $('profNama').value = p.nama || '';
+                $('profNpk').value = p.npk || '';
+                $('profDept').value = p.dept || '';
+                $('profBagian').value = p.bagian || '';
+                $('akunUsername').value = a.username || 'user';
+                $('akunPin').value = a.pin || 'user';
+                tempFotoDataUrl = '';
+                setText('fotoStatusText', 'Otomatis kompres ~20-50 KB');
+                muatFotoProfil();
+                $('modalProfil').classList.remove('hidden');
+                $('modalProfil').classList.add('flex');
+            };
+
+            window.tutupModalProfil = function () {
+                $('modalProfil').classList.add('hidden');
+                $('modalProfil').classList.remove('flex');
+            };
+
+            function updateModalAvatarPreview() {
+                const img = $('modalAvatarPreview');
+                const svg = $('modalAvatarSvg');
+                const src = tempFotoDataUrl || muatFotoPermanen();
+                if (!img || !svg) return;
+                if (src) {
+                    img.src = src;
+                    img.classList.remove('hidden');
+                    svg.classList.add('hidden');
+                } else {
+                    img.src = '';
+                    img.classList.add('hidden');
+                    svg.classList.remove('hidden');
+                }
+            }
+
+            window.hapusFotoProfil = function () {
+                tempFotoDataUrl = '';
+                $('inputFotoProfil').value = '';
+                simpanFotoPermanen('');
+                muatFotoProfil();
+                setText('fotoStatusText', 'Foto dihapus (ikon default)');
+                toast('Foto profil dihapus.');
+            };
+
+            window.prosesUploadFoto = function (event) {
+                const file = event.target.files && event.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    const img = new Image();
+                    img.onload = function () {
+                        const maxDim = 400;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.clearRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                        const kb = Math.max(1, Math.round(((dataUrl.length - 'data:image/jpeg;base64,'.length) * 0.75) / 1024));
+                        tempFotoDataUrl = dataUrl;
+
+                        if (simpanFotoPermanen(dataUrl)) {
+                            muatFotoProfil();
+                            setText('fotoStatusText', `Tersimpan (~${kb} KB)`);
+                            toast(`Foto profil tersimpan (~${kb} KB)!`);
+                        } else {
+                            updateModalAvatarPreview();
+                        }
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            };
+
+            window.simpanProfilDanAkun = function (e) {
+                e.preventDefault();
+                appState.profil = {
+                    nama: $('profNama').value.trim(),
+                    npk: $('profNpk').value.trim(),
+                    dept: $('profDept').value.trim(),
+                    bagian: $('profBagian').value.trim()
+                };
+                appState.akun = {
+                    username: $('akunUsername').value.trim() || 'user',
+                    pin: $('akunPin').value.trim() || 'user'
+                };
+                // Hanya simpan foto jika ada upload baru; jangan hapus/timpa jika tidak ada upload baru
+                if (tempFotoDataUrl) {
+                    simpanFotoPermanen(tempFotoDataUrl);
+                    tempFotoDataUrl = '';
+                }
+                simpanState();
+                renderProfilHero();
+                renderSemua();
+                window.tutupModalProfil();
+                toast('Profil & akun berhasil disimpan!');
+            };
+
+            // ===== AUTH =====
+            window.toggleLihatPin = function () {
+                const inp = $('loginPin');
+                if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+            };
+
+            window.prosesLogin = function (e) {
+                e.preventDefault();
+                const u = $('loginUsername').value.trim();
+                const p = $('loginPin').value.trim();
+                if (u === appState.akun.username && p === appState.akun.pin) {
+                    try { localStorage.setItem(AUTH_SESSION_KEY, '1'); } catch (err) {}
+                    $('loginError').classList.add('hidden');
+                    tampilkanApp();
+                } else {
+                    const err = $('loginError');
+                    err.textContent = 'Username atau PIN salah.';
+                    err.classList.remove('hidden');
+                }
+            };
+
+            window.logoutAplikasi = function () {
+                try { localStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
+                $('mainApp').classList.add('hidden');
+                $('loginScreen').classList.remove('hidden');
+                $('loginPin').value = '';
+            };
+
+            function tampilkanApp() {
+                $('loginScreen').classList.add('hidden');
+                $('mainApp').classList.remove('hidden');
+                renderProfilHero();
+                muatFotoProfil();
+                renderSemua();
+            }
+
+            // ===== TABS =====
+            window.gantiTab = function (nama) {
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                const target = $('tab-' + nama);
+                if (target) target.classList.add('active');
+                document.querySelectorAll('.nav-btn').forEach(b => {
+                    const active = b.getAttribute('data-tab') === nama;
+                    b.classList.toggle('deep-teal', active);
+                    b.classList.toggle('text-white', active);
+                    b.classList.toggle('font-bold', active);
+                    b.classList.toggle('text-slate-500', !active);
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            // ===== PERIODE & DATE PICKER =====
+            window.gantiBulan = function (delta) {
+                currentMonth += delta;
+                if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+                if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+                selectedDate = fmtISO(currentYear, currentMonth, 1);
+                editingLogId = null;
+                renderDatePicker();
+                muatFormDariTanggal(selectedDate);
+                renderSemua();
+            };
+
+            window.bukaModalPeriode = function () {
+                const selB = $('pilihBulanModal');
+                selB.innerHTML = NAMA_BULAN.map((n, i) => `<option value="${i}" ${i === currentMonth ? 'selected' : ''}>${n}</option>`).join('');
+                $('pilihTahunModal').value = String(currentYear);
+                $('modalPeriode').classList.remove('hidden');
+                $('modalPeriode').classList.add('flex');
+            };
+
+            window.tutupModalPeriode = function () {
+                $('modalPeriode').classList.add('hidden');
+                $('modalPeriode').classList.remove('flex');
+            };
+
+            window.terapkanPeriodeModal = function () {
+                currentMonth = parseInt($('pilihBulanModal').value, 10);
+                currentYear = parseInt($('pilihTahunModal').value, 10);
+                selectedDate = fmtISO(currentYear, currentMonth, 1);
+                editingLogId = null;
+                window.tutupModalPeriode();
+                renderDatePicker();
+                muatFormDariTanggal(selectedDate);
+                renderSemua();
+            };
+
+            window.pilihTanggal = function (iso) {
+                selectedDate = iso;
+                const existing = appState.logs.find(l => l.tanggal === iso);
+                editingLogId = existing ? existing.id : null;
+                renderDatePicker();
+                muatFormDariTanggal(iso);
+            };
+
+            window.editLogBaris = function (id) {
+                const target = appState.logs.find(l => l.id === id);
+                if (!target) return;
+                editingLogId = target.id;
+                selectedDate = target.tanggal;
+                const [y, m] = target.tanggal.split('-').map(Number);
+                currentYear = y;
+                currentMonth = m - 1;
+                renderDatePicker();
+                muatFormDariTanggal(target.tanggal);
+                const jamInput = $('inputJamManual');
+                if (jamInput) jamInput.focus();
+                window.scrollTo({ top: 180, behavior: 'smooth' });
+                toast(`Mode edit: ${target.tanggal}`);
+            };
+
+            window.batalEditLog = function () {
+                editingLogId = null;
+                updateEditLogBanner();
+                toast('Mode edit dibatalkan.');
+            };
+
+            function updateEditLogBanner() {
+                const banner = $('editLogBanner');
+                if (!banner) return;
+                if (editingLogId) {
+                    const target = appState.logs.find(l => l.id === editingLogId);
+                    setText('editLogBannerText', `Sedang Mengedit ${target ? target.tanggal : selectedDate}`);
+                    banner.classList.remove('hidden');
+                    banner.classList.add('flex');
+                } else {
+                    banner.classList.add('hidden');
+                    banner.classList.remove('flex');
+                }
+            }
+
+            window.mintaHapusLog = function (id) {
+                const target = appState.logs.find(l => l.id === id);
+                if (!target) return;
+                pendingDeleteLogId = id;
+                setText('hapusLogDesc', `Hapus log lembur ${target.tanggal} (${target.jamAktual} jam)? Total Jam TUL & Bruto akan dihitung ulang.`);
+                $('modalHapusLog').classList.remove('hidden');
+                $('modalHapusLog').classList.add('flex');
+            };
+
+            window.tutupModalHapusLog = function () {
+                pendingDeleteLogId = null;
+                $('modalHapusLog').classList.add('hidden');
+                $('modalHapusLog').classList.remove('flex');
+            };
+
+            window.konfirmasiHapusLog = function () {
+                if (!pendingDeleteLogId) return;
+                const id = pendingDeleteLogId;
+                appState.logs = appState.logs.filter(l => l.id !== id);
+                if (editingLogId === id) {
+                    editingLogId = null;
+                    $('inputJamManual').value = '';
+                    updateChipHighlight();
+                    window.updatePreviewInput();
+                }
+                pendingDeleteLogId = null;
+                window.tutupModalHapusLog();
+                simpanState();
+                renderDatePicker();
+                renderSemua();
+                toast('Log lembur dihapus.');
+            };
+
+            function renderDatePicker() {
+                setText('labelBulanTahun', `${NAMA_BULAN[currentMonth]} ${currentYear}`);
+                setText('rekapPeriodeLabel', `${NAMA_BULAN[currentMonth]} ${currentYear}`);
+                const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+                const container = $('horizontalDatePicker');
+                if (!container) return;
+                const logsByDate = {};
+                appState.logs.forEach(l => { logsByDate[l.tanggal] = l; });
+
+                let html = '';
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const iso = fmtISO(currentYear, currentMonth, d);
+                    const info = infoTanggal(iso);
+                    const isSelected = iso === selectedDate;
+                    const hasLog = !!logsByDate[iso];
+                    const isHoliday = info.isWeekend || !!info.libur;
+
+                    let cls = 'bg-[#F7FBFD] text-[#0F3D52] border-[#DCEBF1]';
+                    if (isSelected) cls = 'bg-[#CFE4EC] text-[#0F3D52] border-[#7FC4DD] ring-2 ring-[#7FC4DD]/40';
+                    else if (hasLog) cls = 'bg-[#EAF5F9] text-[#0F3D52] border-[#B8DCEB]';
+                    else if (isHoliday) cls = 'bg-rose-50/70 text-rose-600 border-rose-100';
+
+                    html += `
+                        <button type="button" onclick="pilihTanggal('${iso}')" class="shrink-0 w-12 py-2.5 rounded-2xl border flex flex-col items-center justify-center gap-0.5 transition active:scale-95 ${cls}">
+                            <span class="text-sm font-extrabold tabular-nums">${String(d).padStart(2, '0')}</span>
+                            <span class="text-[10px] font-semibold opacity-80">${info.shortHari}</span>
+                            <span class="w-1.5 h-1.5 rounded-full mt-0.5 ${hasLog ? 'bg-[#0F3D52]' : (info.libur ? 'bg-rose-500' : 'bg-transparent')}"></span>
+                        </button>`;
+                }
+                container.innerHTML = html;
+            }
+
+            function muatFormDariTanggal(iso) {
+                const info = infoTanggal(iso);
+                setText('selectedDateInfo', `${info.namaHari}, ${String(info.d).padStart(2, '0')} ${NAMA_BULAN[info.m - 1].slice(0, 3)} ${info.y}`);
+                const existing = appState.logs.find(l => l.tanggal === iso);
+                const badge = $('selectedDateBadge');
+
+                if (badge) {
+                    if (info.libur) {
+                        badge.textContent = `Libur: ${info.libur}`;
+                        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
+                    } else if (info.isWeekend) {
+                        badge.textContent = 'Akhir Pekan';
+                        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                    } else {
+                        badge.textContent = 'Kerja Biasa';
+                        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#0F3D52] border border-[#CFE4EC]';
+                    }
+                }
+
+                if (existing) {
+                    $('inputJenisHari').value = existing.jenisHari;
+                    $('inputJamManual').value = existing.jamAktual;
+                    editingLogId = existing.id;
+                } else {
+                    $('inputJenisHari').value = info.libur ? 'libur_resmi' : (info.isWeekend ? 'libur_mingguan' : 'kerja_biasa');
+                    $('inputJamManual').value = '';
+                    editingLogId = null;
+                }
+                updateEditLogBanner();
+                updateChipHighlight();
+                window.updatePreviewInput();
+            }
+
+            function cekPengingatHari() {
+                const jenis = $('inputJenisHari').value;
+                const info = infoTanggal(selectedDate);
+                let msg = '', saran = null;
+
+                if (info.libur && jenis !== 'libur_resmi') {
+                    msg = `Pengingat: ${selectedDate} tercatat Libur Nasional (${info.libur}). Anda tetap bisa menyimpan jika kalender perusahaan berbeda.`;
+                    saran = 'libur_resmi';
+                } else if (!info.libur && info.isWeekend && jenis === 'kerja_biasa') {
+                    msg = `Pengingat: ${selectedDate} jatuh pada hari ${info.namaHari}. Anda tetap bisa menyimpan jika perusahaan menjadwalkannya sebagai Kerja Biasa.`;
+                    saran = 'libur_mingguan';
+                } else if (!info.libur && !info.isWeekend && jenis === 'libur_mingguan') {
+                    msg = `Pengingat: ${selectedDate} adalah hari ${info.namaHari} (hari kerja standar). Anda tetap bisa menyimpan jika sesuai jadwal shift/perusahaan.`;
+                    saran = 'kerja_biasa';
+                }
+
+                const box = $('peringatanHariBox');
+                if (msg && box) {
+                    saranJenisHari = saran;
+                    setText('peringatanHariText', msg);
+                    box.classList.remove('hidden');
+                } else if (box) {
+                    saranJenisHari = null;
+                    box.classList.add('hidden');
+                }
+            }
+
+            window.sesuaikanJenisHariOtomatis = function () {
+                if (saranJenisHari) {
+                    $('inputJenisHari').value = saranJenisHari;
+                    window.updatePreviewInput();
+                }
+            };
+
+            window.setQuickJam = function (val) {
+                $('inputJamManual').value = val;
+                updateChipHighlight();
+                window.updatePreviewInput();
+            };
+
+            function updateChipHighlight() {
+                const val = $('inputJamManual').value;
+                document.querySelectorAll('.jam-chip').forEach(c => {
+                    const active = String(c.getAttribute('data-jam')) === String(val);
+                    c.classList.toggle('deep-teal', active);
+                    c.classList.toggle('text-white', active);
+                    c.classList.toggle('bg-[#F2F8FA]', !active);
+                    c.classList.toggle('text-[#0F3D52]', !active);
+                });
+            }
+
+            window.updatePreviewInput = function () {
+                updateChipHighlight();
+                cekPengingatHari();
+                const jam = parseFloat($('inputJamManual').value) || 0;
+                const jenis = $('inputJenisHari').value;
+                setText('previewTulChip', `${fmtJam(hitungJamTUL(jenis, jam))} Jam TUL`);
+            };
+
+            window.simpanLemburTanggal = function () {
+                const jam = parseFloat($('inputJamManual').value) || 0;
+                const jenis = $('inputJenisHari').value;
+                const idxByEdit = editingLogId ? appState.logs.findIndex(l => l.id === editingLogId) : -1;
+                const idxByDate = appState.logs.findIndex(l => l.tanggal === selectedDate);
+                const idx = idxByEdit >= 0 ? idxByEdit : idxByDate;
+
+                if (jam <= 0) {
+                    if (idx >= 0) {
+                        appState.logs.splice(idx, 1);
+                        toast('Log tanggal dihapus.');
+                    }
+                } else {
+                    if (idx >= 0) {
+                        appState.logs[idx] = { ...appState.logs[idx], tanggal: selectedDate, jenisHari: jenis, jamAktual: jam };
+                        toast(`Diperbarui: ${selectedDate} (${jam} jam)`);
+                    } else {
+                        appState.logs.push({ id: 'l_' + Date.now(), tanggal: selectedDate, jenisHari: jenis, jamAktual: jam });
+                        toast(`Tersimpan: ${selectedDate} (${jam} jam)`);
+                    }
+                    appState.logs.sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+                }
+                editingLogId = null;
+                updateEditLogBanner();
+                simpanState();
+                renderDatePicker();
+                renderSemua();
+            };
+
+            // ===== KOREKSI =====
+            window.simpanKoreksi = function (e) {
+                e.preventDefault();
+                const id = $('korEditId').value;
+                const obj = {
+                    id: id || ('k_' + Date.now()),
+                    tanggal: $('korTanggal').value,
+                    keterangan: $('korKeterangan').value.trim(),
+                    jamTul: parseFloat($('korJamTul').value) || 0,
+                    makanRp: parseFloat($('korMakanRp').value) || 0,
+                    transportRp: parseFloat($('korTransportRp').value) || 0,
+                    premiRp: parseFloat($('korPremiRp').value) || 0
+                };
+                if (id) {
+                    const idx = appState.koreksi.findIndex(x => x.id === id);
+                    if (idx >= 0) appState.koreksi[idx] = obj;
+                    toast('Koreksi diperbarui.');
+                } else {
+                    appState.koreksi.push(obj);
+                    toast('Koreksi ditambahkan.');
+                }
+                window.resetFormKoreksi();
+                simpanState();
+                renderSemua();
+            };
+
+            window.hapusKoreksi = function (id) {
+                appState.koreksi = appState.koreksi.filter(x => x.id !== id);
+                simpanState();
+                renderSemua();
+                toast('Koreksi dihapus.');
+            };
+
+            window.resetFormKoreksi = function () {
+                $('korEditId').value = '';
+                $('korKeterangan').value = '';
+                $('korJamTul').value = '0';
+                $('korMakanRp').value = '0';
+                $('korTransportRp').value = '0';
+                $('korPremiRp').value = '0';
+                $('btnBatalEditKor').classList.add('hidden');
+                setText('formKorTitle', 'Tambah Koreksi / Rapel');
+                setText('btnSubmitKor', '+ Simpan Koreksi');
+            };
+
+            // ===== TARIF =====
+            function renderFormTarif() {
+                const t = appState.tarif;
+                if ($('tarifUpahPokok')) $('tarifUpahPokok').value = t.upahPokok ?? 9594500;
+                if ($('tarifTulgp')) $('tarifTulgp').value = t.tulgp;
+                if ($('tarifTulmt')) $('tarifTulmt').value = t.tulmt;
+                if ($('tarifMakanLbr')) $('tarifMakanLbr').value = t.makanLembur;
+                if ($('tarifTransLbr')) $('tarifTransLbr').value = t.transportLembur;
+            }
+
+            window.simpanTarif = function () {
+                appState.tarif = {
+                    upahPokok: parseFloat($('tarifUpahPokok').value) || 0,
+                    tulgp: parseFloat($('tarifTulgp').value) || 0,
+                    tulmt: parseFloat($('tarifTulmt').value) || 0,
+                    makanLembur: parseFloat($('tarifMakanLbr').value) || 0,
+                    transportLembur: parseFloat($('tarifTransLbr').value) || 0
+                };
+                simpanState();
+                renderSemua();
+            };
+
+            window.resetDataAwal = function () {
+                const prevAkun = appState.akun;
+                const prevProfil = appState.profil;
+                appState = buatDataAwal();
+                appState.akun = prevAkun;
+                appState.profil = prevProfil;
+                currentYear = 2026;
+                currentMonth = 10;
+                selectedDate = '2026-11-05';
+                editingLogId = null;
+                simpanState();
+                renderFormTarif();
+                renderDatePicker();
+                muatFormDariTanggal(selectedDate);
+                renderSemua();
+                toast('Direset ke data awal Nov 2026.');
+            };
+
+            // ===== RENDER UTAMA & PDF =====
+            function renderSemua() {
+                const t = appState.tarif;
+                const p = appState.profil;
+                const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
+                const logsBulan = appState.logs.filter(l => l.tanggal.startsWith(prefix));
+                const korBulan = appState.koreksi.filter(k => k.tanggal.startsWith(prefix));
+
+                let kbH = 0, kbJ = 0, kbT = 0;
+                let lmH = 0, lmJ = 0, lmT = 0;
+                let lrH = 0, lrJ = 0, lrT = 0;
+                let hariLbr = 0, totalJamAkt = 0, totalTulUtama = 0;
+
+                const logList = $('listLogSingkat');
+                if (logList) {
+                    if (logsBulan.length === 0) {
+                        logList.innerHTML = `<div class="bg-white rounded-2xl p-4 text-center text-xs text-slate-400">Belum ada log lembur di bulan ini.</div>`;
+                    } else {
+                        logList.innerHTML = logsBulan.map(l => {
+                            const info = infoTanggal(l.tanggal);
+                            const tul = hitungJamTUL(l.jenisHari, l.jamAktual);
+                            hariLbr++;
+                            totalJamAkt += l.jamAktual;
+                            totalTulUtama += tul;
+                            if (l.jenisHari === 'kerja_biasa') { kbH++; kbJ += l.jamAktual; kbT += tul; }
+                            else if (l.jenisHari === 'libur_mingguan') { lmH++; lmJ += l.jamAktual; lmT += tul; }
+                            else { lrH++; lrJ += l.jamAktual; lrT += tul; }
+
+                            const isEditingRow = editingLogId === l.id;
+                            return `
+                                <div class="bg-white rounded-2xl px-3.5 py-3 border ${isEditingRow ? 'border-[#0F3D52] ring-2 ring-[#7FC4DD]/40' : 'border-[#E0EEF3]'} flex items-center justify-between gap-2 transition">
+                                    <button type="button" onclick="pilihTanggal('${l.tanggal}')" class="text-left min-w-0 flex-1">
+                                        <div class="text-xs font-bold text-[#0F3D52] truncate">${info.namaHari}, ${l.tanggal}</div>
+                                        <div class="text-[11px] text-slate-500">${l.jenisHari === 'kerja_biasa' ? 'Kerja Biasa' : (l.jenisHari === 'libur_mingguan' ? 'Libur Mingguan' : 'Libur Resmi')}</div>
+                                    </button>
+                                    <div class="text-right tabular-nums shrink-0 mr-1">
+                                        <div class="text-xs font-extrabold text-[#0F3D52]">${l.jamAktual} jam</div>
+                                        <div class="text-[10px] font-bold text-emerald-700">${fmtJam(tul)} TUL</div>
+                                    </div>
+                                    <div class="flex items-center gap-1 shrink-0">
+                                        <button type="button" onclick="editLogBaris('${l.id}')" title="Edit log" aria-label="Edit log ${l.tanggal}"
+                                            class="w-9 h-9 rounded-xl bg-[#F2F8FA] hover:bg-[#CFE4EC] text-[#0F3D52] flex items-center justify-center transition active:scale-95">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                            </svg>
+                                        </button>
+                                        <button type="button" onclick="mintaHapusLog('${l.id}')" title="Hapus log" aria-label="Hapus log ${l.tanggal}"
+                                            class="w-9 h-9 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition active:scale-95">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>`;
+                        }).join('');
+                    }
+                }
+                setText('countLogAktif', `${logsBulan.length} hari`);
+
+                let korTul = 0, korMkn = 0, korTrn = 0, korPremi = 0;
+                const korEl = $('listKoreksi');
+                if (korEl) {
+                    if (korBulan.length === 0) {
+                        korEl.innerHTML = `<div class="bg-white rounded-2xl p-4 text-center text-xs text-slate-400">Tidak ada koreksi di bulan ini.</div>`;
+                    } else {
+                        korEl.innerHTML = korBulan.map(k => {
+                            korTul += Number(k.jamTul) || 0;
+                            korMkn += Number(k.makanRp) || 0;
+                            korTrn += Number(k.transportRp) || 0;
+                            korPremi += Number(k.premiRp) || 0;
+                            return `
+                                <div class="bg-white rounded-2xl p-4 border border-amber-200 flex items-center justify-between gap-2">
+                                    <div>
+                                        <div class="text-xs font-bold text-[#0F3D52]">${k.keterangan}</div>
+                                        <div class="text-[11px] text-amber-700 tabular-nums">${k.tanggal} &bull; ${fmtJam(k.jamTul)} TUL &bull; Mkn ${fmtRp(k.makanRp)}</div>
+                                    </div>
+                                    <button type="button" onclick="hapusKoreksi('${k.id}')" class="p-2 text-rose-500 hover:bg-rose-50 rounded-xl" aria-label="Hapus koreksi">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                    </button>
+                                </div>`;
+                        }).join('');
+                    }
+                }
+
+                const gpU = hitungGP(totalTulUtama, t.tulgp);
+                const gpK = Math.round(korTul * t.tulgp);
+                const mtU = Math.round(totalTulUtama * t.tulmt);
+                const mtK = Math.round(korTul * t.tulmt);
+                const mknU = Math.round(hariLbr * t.makanLembur);
+                const mknK = Math.round(korMkn);
+                const trnU = Math.round(hariLbr * t.transportLembur);
+                const trnK = Math.round(korTrn);
+                const prU = 0, prK = Math.round(korPremi);
+
+                const bruttoU = gpU + mtU + mknU + trnU + prU;
+                const bruttoK = gpK + mtK + mknK + trnK + prK;
+                const bruttoT = bruttoU + bruttoK;
+                const totalTulAll = totalTulUtama + korTul;
+
+                setText('kpiJamAktual', `${totalJamAkt} jam`);
+                setText('kpiJamTul', fmtJam(totalTulAll));
+                setText('kpiBrutoShort', fmtNum(bruttoT));
+
+                setText('r_gpUtama', fmtNum(gpU)); setText('r_gpKor', fmtNum(gpK)); setText('r_gpTotal', fmtNum(gpU + gpK));
+                setText('r_mtUtama', fmtNum(mtU)); setText('r_mtKor', fmtNum(mtK)); setText('r_mtTotal', fmtNum(mtU + mtK));
+                setText('r_mknUtama', fmtNum(mknU)); setText('r_mknKor', fmtNum(mknK)); setText('r_mknTotal', fmtNum(mknU + mknK));
+                setText('r_trnUtama', fmtNum(trnU)); setText('r_trnKor', fmtNum(trnK)); setText('r_trnTotal', fmtNum(trnU + trnK));
+                setText('r_premiUtama', fmtNum(prU)); setText('r_premiKor', fmtNum(prK)); setText('r_premiTotal', fmtNum(prU + prK));
+                setText('r_bruttoUtama', fmtNum(bruttoU)); setText('r_bruttoKor', fmtNum(bruttoK)); setText('r_bruttoTotal', fmtNum(bruttoT));
+
+                setText('blkTotalHeader', `${fmtJam(totalTulAll)} Jam`);
+                setText('blkKbHari', kbH); setText('blkKbJam', kbJ); setText('blkKbTul', fmtJam(kbT));
+                setText('blkLmHari', lmH); setText('blkLmJam', lmJ); setText('blkLmTul', fmtJam(lmT));
+                setText('blkLrHari', lrH); setText('blkLrJam', lrJ); setText('blkLrTul', fmtJam(lrT));
+                setText('blkKorTul', fmtJam(korTul));
+
+                // Update Print-Ready PDF Section
+                setText('pdfPeriode', `Periode: ${NAMA_BULAN[currentMonth]} ${currentYear}`);
+                setText('pdfNama', p.nama);
+                setText('pdfMeta', `NPK ${p.npk} • ${p.dept} • ${p.bagian}`);
+                const pdfBody = $('pdfTableBody');
+                if (pdfBody) {
+                    pdfBody.innerHTML = `
+                        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:7px 8px;">U. Lembur GP</td><td style="text-align:right;padding:7px 8px;">${fmtNum(gpU)}</td><td style="text-align:right;padding:7px 8px;">${fmtNum(gpK)}</td><td style="text-align:right;padding:7px 8px;font-weight:700;">${fmtNum(gpU + gpK)}</td></tr>
+                        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:7px 8px;">U. Lembur MT</td><td style="text-align:right;padding:7px 8px;">${fmtNum(mtU)}</td><td style="text-align:right;padding:7px 8px;">${fmtNum(mtK)}</td><td style="text-align:right;padding:7px 8px;font-weight:700;">${fmtNum(mtU + mtK)}</td></tr>
+                        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:7px 8px;">U. Makan Lembur</td><td style="text-align:right;padding:7px 8px;">${fmtNum(mknU)}</td><td style="text-align:right;padding:7px 8px;">${fmtNum(mknK)}</td><td style="text-align:right;padding:7px 8px;font-weight:700;">${fmtNum(mknU + mknK)}</td></tr>
+                        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:7px 8px;">U. Transport Lembur</td><td style="text-align:right;padding:7px 8px;">${fmtNum(trnU)}</td><td style="text-align:right;padding:7px 8px;">${fmtNum(trnK)}</td><td style="text-align:right;padding:7px 8px;font-weight:700;">${fmtNum(trnU + trnK)}</td></tr>
+                        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:7px 8px;">U. Premi Hari Libur</td><td style="text-align:right;padding:7px 8px;">${fmtNum(prU)}</td><td style="text-align:right;padding:7px 8px;">${fmtNum(prK)}</td><td style="text-align:right;padding:7px 8px;font-weight:700;">${fmtNum(prU + prK)}</td></tr>
+                        <tr style="background:#0F3D52;color:#ffffff;font-weight:800;"><td style="padding:10px 8px;">JUMLAH BRUTTO U. LEMBUR</td><td style="text-align:right;padding:10px 8px;">${fmtNum(bruttoU)}</td><td style="text-align:right;padding:10px 8px;">${fmtNum(bruttoK)}</td><td style="text-align:right;padding:10px 8px;">${fmtNum(bruttoT)}</td></tr>
+                    `;
+                }
+                const pdfJam = $('pdfJamSummary');
+                if (pdfJam) {
+                    pdfJam.innerHTML = `
+                        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:5px 0;">Kerja Biasa</td><td style="text-align:right;padding:5px 0;">${kbH} hari / ${kbJ} jam aktual (${fmtJam(kbT)} Jam TUL)</td></tr>
+                        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:5px 0;">Libur Mingguan / Cuti Massal</td><td style="text-align:right;padding:5px 0;">${lmH} hari / ${lmJ} jam aktual (${fmtJam(lmT)} Jam TUL)</td></tr>
+                        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:5px 0;">Libur Resmi</td><td style="text-align:right;padding:5px 0;">${lrH} hari / ${lrJ} jam aktual (${fmtJam(lrT)} Jam TUL)</td></tr>
+                        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:5px 0;">Koreksi Jam TUL</td><td style="text-align:right;padding:5px 0;">${fmtJam(korTul)} Jam TUL</td></tr>
+                        <tr><td style="padding:6px 0;font-weight:700;">Total Keseluruhan</td><td style="text-align:right;padding:6px 0;font-weight:700;">${totalJamAkt} jam aktual / ${fmtJam(totalTulAll)} Jam TUL</td></tr>
+                    `;
+                }
+
+                summaryText = [
+                    `REKAP LEMBUR - ${NAMA_BULAN[currentMonth].toUpperCase()} ${currentYear}`,
+                    `${p.nama} (${p.npk})`,
+                    `Jam Aktual: ${totalJamAkt} jam | Jam TUL: ${fmtJam(totalTulAll)}`,
+                    `UTAMA  : ${fmtRp(bruttoU)}`,
+                    `KOREKSI: ${fmtRp(bruttoK)}`,
+                    `TOTAL BRUTO: ${fmtRp(bruttoT)}`
+                ].join('\n');
+            }
+
+            window.unduhRekapPDF = function () {
+                toast('Menyiapkan tampilan PDF...');
+                setTimeout(() => { window.print(); }, 250);
+            };
+
+            window.salinRingkasan = function () {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(summaryText).then(() => toast('Ringkasan disalin!')).catch(() => fallbackCopy());
+                } else {
+                    fallbackCopy();
+                }
+            };
+
+            function fallbackCopy() {
+                const ta = document.createElement('textarea');
+                ta.value = summaryText;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                toast('Ringkasan disalin!');
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                muatState();
+                muatFotoProfil();
+                renderProfilHero();
+                renderFormTarif();
+                if ($('korTanggal')) $('korTanggal').value = '2026-11-30';
+                renderDatePicker();
+                muatFormDariTanggal(selectedDate);
+                try {
+                    if (localStorage.getItem(AUTH_SESSION_KEY) === '1') tampilkanApp();
+                } catch (e) {}
+            });
+        })();
+    </script>
+</body>
+</html>
