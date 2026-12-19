@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#0F3D52">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
     <title>REKAP LEMBUR</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -270,7 +270,7 @@
     </div>
 
     <!-- ================= 2. APLIKASI UTAMA ================= -->
-    <div id="mainApp" class="hidden w-full max-w-md min-h-screen bg-[#F2F8FA] pb-28 relative shadow-xl">
+    <div id="mainApp" class="hidden w-full max-w-md min-h-screen bg-[#F2F8FA] pb-32 relative shadow-xl">
 
         <!-- HERO HEADER (Sky Blue Gradient, Tanpa Teks LEMBUR BRUTO) -->
         <header class="sky-gradient rounded-b-[36px] px-5 pt-5 pb-6 text-[#0F3D52] shadow-sm">
@@ -438,6 +438,15 @@
                     <button type="button" onclick="simpanLemburTanggal()" class="w-full py-3.5 rounded-full deep-teal text-white text-sm font-bold shadow-md transition active:scale-[0.98]">
                         Simpan Lembur
                     </button>
+
+                    <!-- Pasal 23 Ayat 3b: Toggle Kompensasi Hari Raya Keagamaan (+Rp90.000 Nett) -->
+                    <label for="inputHariRaya" class="flex items-center justify-between gap-3 bg-emerald-50/80 border border-emerald-200 rounded-2xl px-3.5 py-2.5 cursor-pointer">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-extrabold text-emerald-900">Hari Raya Keagamaan (+Rp90.000 Nett)</div>
+                            <div class="text-[10px] text-emerald-700 leading-snug">Pasal 23 Ayat 3b: Idul Fitri, Idul Adha, Natal, Nyepi, Waisak</div>
+                        </div>
+                        <input type="checkbox" id="inputHariRaya" onchange="updatePreviewInput()" class="w-5 h-5 accent-[#0F3D52] rounded shrink-0">
+                    </label>
                 </div>
 
                 <div class="space-y-2.5">
@@ -451,6 +460,18 @@
 
             <!-- ================= TAB 2: REKAP ================= -->
             <section id="tab-rekap" class="tab-panel space-y-4">
+                <!-- Info Periode & Jadwal Bayar (Pasal 23 Ayat 4) -->
+                <div class="bg-white rounded-[24px] px-4 py-3 soft-card-shadow border border-white flex items-center justify-between gap-3 text-xs">
+                    <div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Periode Perhitungan (Pasal 23 Ayat 4)</div>
+                        <div id="infoPeriodeHitung" class="font-extrabold text-[#0F3D52] mt-0.5">01–30 Nov 2026</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Est. Tgl Bayar</div>
+                        <div id="infoTglBayar" class="font-extrabold text-emerald-700 mt-0.5">10 Des 2026</div>
+                    </div>
+                </div>
+
                 <div class="bg-white rounded-[28px] overflow-hidden soft-card-shadow border border-white">
                     <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F7FBFD]">
                         <div>
@@ -575,6 +596,10 @@
                             <span>Estimasi Pajak PPh 21</span>
                             <span id="taxPotVal" class="font-bold">- Rp 0</span>
                         </div>
+                        <div id="taxHariRayaRow" class="hidden justify-between text-emerald-700">
+                            <span>Kompensasi Hari Raya (<span id="taxHariRayaCount">0</span> hr &bull; Nett)</span>
+                            <span id="taxHariRayaVal" class="font-bold">+ Rp 0</span>
+                        </div>
                         <div class="flex justify-between pt-2 border-t border-[#CFE4EC] text-sm font-extrabold text-[#0F3D52]">
                             <span>Estimasi Netto Lembur</span>
                             <span id="taxNettoVal" class="text-emerald-700">Rp 0</span>
@@ -663,11 +688,24 @@
             <!-- ================= TAB 4: TARIF ================= -->
             <section id="tab-tarif" class="tab-panel space-y-4">
                 <div class="bg-white rounded-[28px] p-5 soft-card-shadow border border-white space-y-3.5">
-                    <h3 class="text-sm font-extrabold text-[#0F3D52]">Pengaturan Tarif Lembur</h3>
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-[#0F3D52]">Pengaturan Tarif Lembur</h3>
+                        <span class="text-[10px] font-bold bg-[#E3F2F8] text-[#0F3D52] px-2.5 py-1 rounded-full">PKB Pasal 23</span>
+                    </div>
                     <div>
                         <label for="tarifUpahPokok" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Upah Pokok (Rp)</label>
                         <input type="number" id="tarifUpahPokok" step="any" oninput="simpanTarif()" class="w-full px-3 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl tabular-nums">
                     </div>
+
+                    <!-- Mode Hitung TULMT Otomatis PKB (3/20) vs Manual Override -->
+                    <label for="tarifAutoPkb" class="flex items-center justify-between gap-2 bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl px-3 py-2.5 cursor-pointer">
+                        <div>
+                            <div class="text-[11px] font-bold text-[#0F3D52]">Gunakan Hitung Otomatis PKB</div>
+                            <div class="text-[10px] text-slate-500">TULGP = GP/173 &bull; TULMT = 3/20 &times; (Makan + Trans.)</div>
+                        </div>
+                        <input type="checkbox" id="tarifAutoPkb" onchange="toggleAutoPkb()" class="w-4 h-4 accent-[#0F3D52]">
+                    </label>
+
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label for="tarifTulgp" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Harga TULGP/JAM</label>
@@ -678,14 +716,17 @@
                             <input type="number" id="tarifTulmt" step="any" oninput="simpanTarif()" class="w-full px-3 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl tabular-nums">
                         </div>
                         <div>
-                            <label for="tarifMakanLbr" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tarif Makan Lbr</label>
+                            <label for="tarifMakanLbr" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tunj. / Makan Lbr (Rp)</label>
                             <input type="number" id="tarifMakanLbr" step="any" oninput="simpanTarif()" class="w-full px-3 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl tabular-nums">
                         </div>
                         <div>
-                            <label for="tarifTransLbr" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tarif Trans. Lbr</label>
+                            <label for="tarifTransLbr" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tunj. / Trans. Lbr (Rp)</label>
                             <input type="number" id="tarifTransLbr" step="any" oninput="simpanTarif()" class="w-full px-3 py-2.5 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl tabular-nums">
                         </div>
                     </div>
+                    <p id="tarifPkbHint" class="text-[10px] text-slate-500 leading-relaxed bg-[#F7FBFD] border border-[#E0EEF3] rounded-xl px-3 py-2">
+                        Saat ini mode <strong>Override Manual</strong> aktif sehingga TULMT/Jam memakai nilai <strong>Rp 8.160</strong> sesuai baseline slip Nov 2026.
+                    </p>
                     <button type="button" onclick="resetDataAwal()" class="w-full py-3 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition active:scale-[0.98]">
                         Reset Data Awal Nov 2026
                     </button>
@@ -921,7 +962,8 @@
                         tulgp: 55459.5,
                         tulmt: 8160,
                         makanLembur: 15900,
-                        transportLembur: 7000
+                        transportLembur: 7000,
+                        autoPkb: false
                     },
                     pajak: {
                         mode: 'flat',
@@ -1370,16 +1412,24 @@
 
             function muatFormDariTanggal(iso) {
                 const info = infoTanggal(iso);
-                setText('selectedDateInfo', `${info.namaHari}, ${String(info.d).padStart(2, '0')} ${NAMA_BULAN[info.m - 1].slice(0, 3)} ${info.y}`);
                 const existing = appState.logs.find(l => l.tanggal === iso);
+                setText('selectedDateInfo', `${info.namaHari}, ${String(info.d).padStart(2, '0')} ${NAMA_BULAN[info.m - 1].slice(0, 3)} ${info.y}`);
                 const badge = $('selectedDateBadge');
                 if (badge) {
-                    if (info.libur) { badge.textContent = `Libur: ${info.libur}`; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700'; }
-                    else if (info.isWeekend) { badge.textContent = 'Akhir Pekan'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800'; }
-                    else { badge.textContent = 'Kerja Biasa'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#0F3D52] border border-[#CFE4EC]'; }
+                    badge.textContent = info.libur ? info.libur : (info.isWeekend ? 'Akhir Pekan' : 'Kerja Biasa');
+                    badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border ' + ((info.libur || info.isWeekend) ? 'bg-rose-50 text-rose-600 border-rose-200' : 'bg-white text-[#0F3D52] border-[#CFE4EC]');
                 }
-                if (existing) { $('inputJenisHari').value = existing.jenisHari; $('inputJamManual').value = existing.jamAktual; editingLogId = existing.id; }
-                else { $('inputJenisHari').value = info.libur ? 'libur_resmi' : (info.isWeekend ? 'libur_mingguan' : 'kerja_biasa'); $('inputJamManual').value = ''; editingLogId = null; }
+                if (existing) {
+                    $('inputJenisHari').value = existing.jenisHari;
+                    $('inputJamManual').value = existing.jamAktual;
+                    if ($('inputHariRaya')) $('inputHariRaya').checked = !!existing.hariRaya;
+                    editingLogId = existing.id;
+                } else {
+                    $('inputJenisHari').value = info.libur ? 'libur_resmi' : (info.isWeekend ? 'libur_mingguan' : 'kerja_biasa');
+                    $('inputJamManual').value = '';
+                    if ($('inputHariRaya')) $('inputHariRaya').checked = false;
+                    editingLogId = null;
+                }
                 updateEditLogBanner();
                 updateChipHighlight();
                 window.updatePreviewInput();
@@ -1436,6 +1486,7 @@
             window.simpanLemburTanggal = function () {
                 const jam = parseFloat($('inputJamManual').value) || 0;
                 const jenis = $('inputJenisHari').value;
+                const hariRaya = $('inputHariRaya') ? $('inputHariRaya').checked : false;
                 const idxByEdit = editingLogId ? appState.logs.findIndex(l => l.id === editingLogId) : -1;
                 const idxByDate = appState.logs.findIndex(l => l.tanggal === selectedDate);
                 const idx = idxByEdit >= 0 ? idxByEdit : idxByDate;
@@ -1443,8 +1494,8 @@
                 if (jam <= 0) {
                     if (idx >= 0) { appState.logs.splice(idx, 1); toast('Log tanggal dihapus.'); }
                 } else {
-                    if (idx >= 0) { appState.logs[idx] = { ...appState.logs[idx], tanggal: selectedDate, jenisHari: jenis, jamAktual: jam }; toast(`Diperbarui: ${selectedDate} (${jam} jam)`); }
-                    else { appState.logs.push({ id: 'l_' + Date.now(), tanggal: selectedDate, jenisHari: jenis, jamAktual: jam }); toast(`Tersimpan: ${selectedDate} (${jam} jam)`); }
+                    if (idx >= 0) { appState.logs[idx] = { ...appState.logs[idx], tanggal: selectedDate, jenisHari: jenis, jamAktual: jam, hariRaya }; toast(`Diperbarui: ${selectedDate} (${jam} jam)`); }
+                    else { appState.logs.push({ id: 'l_' + Date.now(), tanggal: selectedDate, jenisHari: jenis, jamAktual: jam, hariRaya }); toast(`Tersimpan: ${selectedDate} (${jam} jam)`); }
                     appState.logs.sort((a, b) => a.tanggal.localeCompare(b.tanggal));
                 }
                 editingLogId = null;
@@ -1453,29 +1504,69 @@
                 renderDatePicker();
                 renderSemua();
             };
+            // ===== TARIF (PASAL 23 AYAT 2 PKB) =====
+            function renderFormTarif() {
+                const t = appState.tarif;
+                if ($('tarifUpahPokok')) $('tarifUpahPokok').value = t.upahPokok ?? 9594500;
+                if ($('tarifTulgp')) $('tarifTulgp').value = t.tulgp;
+                if ($('tarifTulmt')) $('tarifTulmt').value = t.tulmt;
+                if ($('tarifMakanLbr')) $('tarifMakanLbr').value = t.makanLembur;
+                if ($('tarifTransLbr')) $('tarifTransLbr').value = t.transportLembur;
+                if ($('tarifAutoPkb')) $('tarifAutoPkb').checked = !!t.autoPkb;
+                updateTarifHint();
+            }
 
-            // ===== KOREKSI =====
-            window.simpanKoreksi = function (e) {
-                e.preventDefault();
-                const id = $('korEditId').value;
-                const obj = {
-                    id: id || ('k_' + Date.now()),
-                    tanggal: $('korTanggal').value,
-                    keterangan: $('korKeterangan').value.trim(),
-                    jamTul: parseFloat($('korJamTul').value) || 0,
-                    makanRp: parseFloat($('korMakanRp').value) || 0,
-                    transportRp: parseFloat($('korTransportRp').value) || 0,
-                    premiRp: parseFloat($('korPremiRp').value) || 0
-                };
-                if (id) {
-                    const idx = appState.koreksi.findIndex(x => x.id === id);
-                    if (idx >= 0) appState.koreksi[idx] = obj;
-                    toast('Koreksi diperbarui.');
+            function updateTarifHint() {
+                const hint = $('tarifPkbHint');
+                if (!hint) return;
+                const t = appState.tarif;
+                if (t.autoPkb) {
+                    hint.innerHTML = `Mode <strong>Otomatis PKB (Pasal 23 Ayat 2)</strong> aktif: TULGP = GP/173 (<strong>${fmtNum(t.tulgp)}</strong>) &bull; TULMT = 3/20 &times; (${fmtNum(t.makanLembur)} + ${fmtNum(t.transportLembur)}) = <strong>${fmtNum(t.tulmt)}</strong>.`;
                 } else {
-                    appState.koreksi.push(obj);
-                    toast('Koreksi ditambahkan.');
+                    hint.innerHTML = `Mode <strong>Override Manual</strong> aktif sehingga TULMT/Jam memakai nilai <strong>Rp ${fmtNum(t.tulmt)}</strong> sesuai input/baseline slip Nov 2026.`;
                 }
-                window.resetFormKoreksi();
+            }
+
+            window.toggleAutoPkb = function () {
+                const isAuto = $('tarifAutoPkb') ? $('tarifAutoPkb').checked : false;
+                appState.tarif.autoPkb = isAuto;
+                if (isAuto) {
+                    const up = parseFloat($('tarifUpahPokok').value) || 0;
+                    const mk = parseFloat($('tarifMakanLbr').value) || 0;
+                    const tr = parseFloat($('tarifTransLbr').value) || 0;
+                    appState.tarif.tulgp = Number((up / 173).toFixed(1));
+                    appState.tarif.tulmt = Number(((3 / 20) * (mk + tr)).toFixed(2));
+                    if ($('tarifTulgp')) $('tarifTulgp').value = appState.tarif.tulgp;
+                    if ($('tarifTulmt')) $('tarifTulmt').value = appState.tarif.tulmt;
+                }
+                updateTarifHint();
+                simpanState();
+                renderSemua();
+                toast(isAuto ? 'Hitung otomatis PKB (3/20) aktif.' : 'Mode Override Manual aktif.');
+            };
+
+            window.simpanTarif = function () {
+                const isAuto = $('tarifAutoPkb') ? $('tarifAutoPkb').checked : false;
+                const up = parseFloat($('tarifUpahPokok').value) || 0;
+                const mk = parseFloat($('tarifMakanLbr').value) || 0;
+                const tr = parseFloat($('tarifTransLbr').value) || 0;
+                let tulgp = parseFloat($('tarifTulgp').value) || 0;
+                let tulmt = parseFloat($('tarifTulmt').value) || 0;
+                if (isAuto) {
+                    tulgp = Number((up / 173).toFixed(1));
+                    tulmt = Number(((3 / 20) * (mk + tr)).toFixed(2));
+                    if ($('tarifTulgp')) $('tarifTulgp').value = tulgp;
+                    if ($('tarifTulmt')) $('tarifTulmt').value = tulmt;
+                }
+                appState.tarif = {
+                    upahPokok: up,
+                    tulgp,
+                    tulmt,
+                    makanLembur: mk,
+                    transportLembur: tr,
+                    autoPkb: isAuto
+                };
+                updateTarifHint();
                 simpanState();
                 renderSemua();
             };
@@ -1585,7 +1676,7 @@
                 let kbH = 0, kbJ = 0, kbT = 0;
                 let lmH = 0, lmJ = 0, lmT = 0;
                 let lrH = 0, lrJ = 0, lrT = 0;
-                let hariLbr = 0, totalJamAkt = 0, totalTulUtama = 0;
+                let hariLbr = 0, totalJamAkt = 0, totalTulUtama = 0, hariRayaCount = 0;
 
                 const logList = $('listLogSingkat');
                 if (logList) {
@@ -1596,6 +1687,7 @@
                             const info = infoTanggal(l.tanggal);
                             const tul = hitungJamTUL(l.jenisHari, l.jamAktual);
                             hariLbr++; totalJamAkt += l.jamAktual; totalTulUtama += tul;
+                            if (l.hariRaya) hariRayaCount++;
                             if (l.jenisHari === 'kerja_biasa') { kbH++; kbJ += l.jamAktual; kbT += tul; }
                             else if (l.jenisHari === 'libur_mingguan') { lmH++; lmJ += l.jamAktual; lmT += tul; }
                             else { lrH++; lrJ += l.jamAktual; lrT += tul; }
@@ -1604,7 +1696,7 @@
                                 <div class="bg-white rounded-2xl px-3.5 py-3 border ${isEditingRow ? 'border-[#0F3D52] ring-2 ring-[#7FC4DD]/40' : 'border-[#E0EEF3]'} flex items-center justify-between gap-2 transition">
                                     <button type="button" onclick="pilihTanggal('${l.tanggal}')" class="text-left min-w-0 flex-1">
                                         <div class="text-xs font-bold text-[#0F3D52] truncate">${info.namaHari}, ${l.tanggal}</div>
-                                        <div class="text-[11px] text-slate-500">${l.jenisHari === 'kerja_biasa' ? 'Kerja Biasa' : (l.jenisHari === 'libur_mingguan' ? 'Libur Mingguan' : 'Libur Resmi')}</div>
+                                        <div class="text-[11px] text-slate-500">${l.jenisHari === 'kerja_biasa' ? 'Kerja Biasa' : (l.jenisHari === 'libur_mingguan' ? 'Libur Mingguan' : 'Libur Resmi')}${l.hariRaya ? ' &bull; <span class="text-emerald-700 font-semibold">+Rp90rb Nett</span>' : ''}</div>
                                     </button>
                                     <div class="text-right tabular-nums shrink-0 mr-1">
                                         <div class="text-xs font-extrabold text-[#0F3D52]">${l.jamAktual} jam</div>
@@ -1660,25 +1752,37 @@
                 const mknK = Math.round(korMkn);
                 const trnU = Math.round(hariLbr * t.transportLembur);
                 const trnK = Math.round(korTrn);
-                const prU = 0, prK = Math.round(korPremi);
-
+                const prU = 0;
+                const prK = Math.round(korPremi);
                 const bruttoU = gpU + mtU + mknU + trnU + prU;
                 const bruttoK = gpK + mtK + mknK + trnK + prK;
                 const bruttoT = bruttoU + bruttoK;
                 const totalTulAll = totalTulUtama + korTul;
 
-                // Perhitungan Estimasi Tax PPh 21
+                // Perhitungan Estimasi Tax PPh 21 & Kompensasi Hari Raya (Nett)
+                const kompensasiHariRaya = hariRayaCount * 90000;
                 const r = (Number(pj.rate) || 0) / 100;
                 let tunjPajak = 0, potPajak = 0, nettoLembur = bruttoT;
                 if (pj.mode === 'grossup' && r > 0 && r < 1) {
                     const grossWithTax = Math.round(bruttoT / (1 - r));
                     tunjPajak = grossWithTax - bruttoT;
                     potPajak = tunjPajak;
-                    nettoLembur = bruttoT;
+                    nettoLembur = bruttoT + kompensasiHariRaya;
                 } else {
                     potPajak = Math.round(bruttoT * r);
-                    nettoLembur = bruttoT - potPajak;
+                    nettoLembur = (bruttoT - potPajak) + kompensasiHariRaya;
                 }
+
+                // Jadwal Pembayaran (Pasal 23 Ayat 4: Periode 01-31, bayar tgl 10 bulan berikutnya)
+                const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+                const nextMonthIdx = (currentMonth + 1) % 12;
+                const nextYear = currentMonth === 11 ? currentYear + 1 : currentYear;
+                let payDay = 10;
+                const payDate = new Date(nextYear, nextMonthIdx, payDay);
+                if (payDate.getDay() === 6) payDay = 12;
+                else if (payDate.getDay() === 0) payDay = 11;
+                setText('infoPeriodeHitung', `01–${daysInMonth} ${NAMA_BULAN[currentMonth].slice(0, 3)} ${currentYear}`);
+                setText('infoTglBayar', `${payDay} ${NAMA_BULAN[nextMonthIdx].slice(0, 3)} ${nextYear}`);
 
                 setText('kpiJamAktual', `${totalJamAkt} jam`);
                 setText('kpiJamTul', fmtJam(totalTulAll));
@@ -1696,11 +1800,18 @@
                 setText('taxBrutoVal', fmtRp(bruttoT));
                 setText('taxTunjVal', '+ ' + fmtRp(tunjPajak));
                 setText('taxPotVal', '- ' + fmtRp(potPajak));
+                setText('taxHariRayaCount', hariRayaCount);
+                setText('taxHariRayaVal', '+ ' + fmtRp(kompensasiHariRaya));
                 setText('taxNettoVal', fmtRp(nettoLembur));
                 const tunjRow = $('taxTunjRow');
                 if (tunjRow) {
                     if (pj.mode === 'grossup' && tunjPajak > 0) { tunjRow.classList.remove('hidden'); tunjRow.classList.add('flex'); }
                     else { tunjRow.classList.add('hidden'); tunjRow.classList.remove('flex'); }
+                }
+                const hrRow = $('taxHariRayaRow');
+                if (hrRow) {
+                    if (kompensasiHariRaya > 0) { hrRow.classList.remove('hidden'); hrRow.classList.add('flex'); }
+                    else { hrRow.classList.add('hidden'); hrRow.classList.remove('flex'); }
                 }
 
                 setText('blkTotalHeader', `${fmtJam(totalTulAll)} Jam`);
@@ -1731,6 +1842,7 @@
                         <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 8px;">Jumlah Bruto U. Lembur</td><td style="text-align:right;padding:6px 8px;">${fmtRp(bruttoT)}</td></tr>
                         ${pj.mode === 'grossup' ? `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 8px;">Tunjangan Pajak (Gross-Up)</td><td style="text-align:right;padding:6px 8px;color:#047857;">+ ${fmtRp(tunjPajak)}</td></tr>` : ''}
                         <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 8px;">Estimasi Pajak PPh 21</td><td style="text-align:right;padding:6px 8px;color:#e11d48;">- ${fmtRp(potPajak)}</td></tr>
+                        ${kompensasiHariRaya > 0 ? `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 8px;">Kompensasi Hari Raya (${hariRayaCount} hr &bull; Nett)</td><td style="text-align:right;padding:6px 8px;color:#047857;">+ ${fmtRp(kompensasiHariRaya)}</td></tr>` : ''}
                         <tr style="background:#E8F2F6;font-weight:800;"><td style="padding:8px;">ESTIMASI NETTO LEMBUR</td><td style="text-align:right;padding:8px;color:#0F3D52;">${fmtRp(nettoLembur)}</td></tr>
                     `;
                 }
