@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#7FC4DD">
+    <!-- Konfigurasi PWA Fase 1 -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0F3D52">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
     <title>REKAP LEMBUR</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -98,7 +103,7 @@
     <div id="loginScreen" class="fixed inset-0 z-50 sky-gradient overflow-y-auto">
         <div class="min-h-full w-full flex flex-col items-center justify-center px-6 py-10">
             <div class="w-full max-w-xs flex flex-col items-center">
-                <!-- Ilustrasi SVG 3D Modern (Transparan, menyatu dengan Soft Sky Blue) -->
+                <!-- Ilustrasi SVG 3D Modern: Kalender Spiral + Jam Weker + Lonceng Notifikasi 1 -->
                 <div class="w-44 h-44 mb-1 flex items-center justify-center select-none shrink-0">
                     <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-[0_14px_22px_rgba(15,61,82,0.18)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo REKAP LEMBUR">
                         <defs>
@@ -143,45 +148,33 @@
                             </filter>
                         </defs>
 
-                        <!-- Kalender Meja / Spiral 3D (miring sedikit) -->
+                        <!-- Kalender Meja / Spiral 3D -->
                         <g transform="translate(120, 122) rotate(-5) translate(-72, -74)" filter="url(#drop3d)">
-                            <!-- Bayangan ketebalan belakang -->
                             <rect x="4" y="6" width="140" height="144" rx="20" fill="#CBD5E1"/>
-                            <!-- Badan Kalender -->
                             <rect x="0" y="0" width="140" height="144" rx="20" fill="url(#calBody)"/>
-                            <!-- Header Biru Cerah -->
                             <path d="M0 20 C0 9, 9 0, 20 0 H120 C131 0, 140 9, 140 20 V44 H0 Z" fill="url(#calHeader)"/>
                             <path d="M0 20 C0 9, 9 0, 20 0 H120 C131 0, 140 9, 140 20 V26 H0 Z" fill="#FFFFFF" opacity="0.14"/>
-
-                            <!-- Lubang & 4 Ring Pengikat Spiral Putih-Abu 3D -->
+                            <!-- 4 Ring Pengikat Spiral -->
                             <g>
-                                <!-- Ring 1 -->
                                 <circle cx="26" cy="22" r="8" fill="#0F3D52" opacity="0.28"/>
                                 <rect x="20" y="-12" width="12" height="36" rx="6" fill="url(#ringGrad)"/>
-                                <!-- Ring 2 -->
                                 <circle cx="55" cy="22" r="8" fill="#0F3D52" opacity="0.28"/>
                                 <rect x="49" y="-12" width="12" height="36" rx="6" fill="url(#ringGrad)"/>
-                                <!-- Ring 3 -->
                                 <circle cx="85" cy="22" r="8" fill="#0F3D52" opacity="0.28"/>
                                 <rect x="79" y="-12" width="12" height="36" rx="6" fill="url(#ringGrad)"/>
-                                <!-- Ring 4 -->
                                 <circle cx="114" cy="22" r="8" fill="#0F3D52" opacity="0.28"/>
                                 <rect x="108" y="-12" width="12" height="36" rx="6" fill="url(#ringGrad)"/>
                             </g>
-
-                            <!-- Grid Kotak Tanggal Abu-abu Lembut -->
+                            <!-- Grid Kotak Tanggal -->
                             <g fill="#CBD5E1">
-                                <!-- Baris 1 -->
                                 <rect x="16" y="60" width="22" height="20" rx="5"/>
                                 <rect x="44" y="60" width="22" height="20" rx="5"/>
                                 <rect x="72" y="60" width="22" height="20" rx="5"/>
                                 <rect x="100" y="60" width="22" height="20" rx="5"/>
-                                <!-- Baris 2 -->
                                 <rect x="16" y="86" width="22" height="20" rx="5"/>
                                 <rect x="44" y="86" width="22" height="20" rx="5"/>
                                 <rect x="72" y="86" width="22" height="20" rx="5"/>
                                 <rect x="100" y="86" width="22" height="20" rx="5"/>
-                                <!-- Baris 3 -->
                                 <rect x="16" y="112" width="22" height="20" rx="5"/>
                                 <rect x="44" y="112" width="22" height="20" rx="5"/>
                                 <rect x="72" y="112" width="22" height="20" rx="5"/>
@@ -189,51 +182,36 @@
                             </g>
                         </g>
 
-                        <!-- Lonceng Notifikasi Kuning Emas 3D + Badge "1" (Kanan Atas) -->
+                        <!-- Lonceng Notifikasi Kuning Emas 3D + Badge "1" -->
                         <g transform="translate(174, 62) rotate(12)" filter="url(#drop3d)">
-                            <!-- Gagang atas -->
                             <circle cx="0" cy="-22" r="4.5" fill="none" stroke="url(#bellGold)" stroke-width="3.5"/>
-                            <!-- Bandul bawah -->
                             <circle cx="0" cy="20" r="6.5" fill="url(#bellDark)"/>
-                            <!-- Badan lonceng -->
                             <path d="M-19 10 C-18 -6, -13 -19, 0 -19 C13 -19, 18 -6, 19 10 C20 14, 24 16, 24 18 C24 20, 14 21, 0 21 C-14 21, -24 20, -24 18 C-24 16, -20 14, -19 10 Z" fill="url(#bellGold)"/>
-                            <!-- Kilap 3D -->
                             <path d="M-11 6 C-11 -4, -7 -13, -1 -14" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
-                            <!-- Badge Merah Bulat Angka 1 -->
                             <g transform="translate(17, -14)">
                                 <circle cx="0" cy="0" r="10.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
                                 <text x="0" y="4" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">1</text>
                             </g>
                         </g>
 
-                        <!-- Gelombang Getar Kiri -->
+                        <!-- Gelombang Getar Kiri & Kanan -->
                         <g fill="none" stroke="url(#waveGold)" stroke-width="5" stroke-linecap="round" filter="url(#drop3d)">
                             <path d="M36 144 C28 156, 28 172, 36 184"/>
                             <path d="M24 137 C13 154, 13 176, 24 193" opacity="0.88"/>
-                        </g>
-
-                        <!-- Gelombang Getar Kanan -->
-                        <g fill="none" stroke="url(#waveGold)" stroke-width="5" stroke-linecap="round" filter="url(#drop3d)">
                             <path d="M126 130 C134 142, 134 158, 126 170"/>
                             <path d="M137 123 C148 140, 148 162, 137 179" opacity="0.88"/>
                         </g>
 
-                        <!-- Jam Weker Biru 3D (Kiri Bawah) -->
+                        <!-- Jam Weker Biru 3D -->
                         <g transform="translate(82, 152) rotate(-10)" filter="url(#drop3d)">
-                            <!-- Kaki jam -->
                             <path d="M-22 30 L-28 41" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
                             <path d="M22 30 L28 41" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
-                            <!-- Tangkai pemukul atas -->
                             <rect x="-2.5" y="-45" width="5" height="10" rx="2.5" fill="#1D4ED8"/>
                             <rect x="-9" y="-47" width="18" height="4" rx="2" fill="#60A5FA"/>
-                            <!-- Dua Bel Atas -->
                             <path d="M-32 -22 C-33 -35, -18 -42, -9 -33 Z" fill="url(#clockBlue)"/>
                             <path d="M32 -22 C33 -35, 18 -42, 9 -33 Z" fill="url(#clockBlue)"/>
-                            <!-- Casing Bulat Biru -->
                             <circle cx="0" cy="0" r="36" fill="url(#clockBlue)"/>
-                            <!-- Muka Jam Putih -->
                             <circle cx="0" cy="0" r="29" fill="url(#clockFace)" stroke="#BFDBFE" stroke-width="1.5"/>
-                            <!-- Garis Penanda Jam -->
                             <g stroke="#334155" stroke-width="2" stroke-linecap="round">
                                 <line x1="0" y1="-24" x2="0" y2="-20"/>
                                 <line x1="0" y1="20" x2="0" y2="24"/>
@@ -248,12 +226,9 @@
                                 <line x1="-20.8" y1="-12" x2="-17.3" y2="-10"/>
                                 <line x1="-12" y1="-20.8" x2="-10" y2="-17.3"/>
                             </g>
-                            <!-- Jarum Jam & Menit Gelap -->
                             <line x1="0" y1="0" x2="0" y2="-16" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round"/>
                             <line x1="0" y1="0" x2="11" y2="-6" stroke="#1E293B" stroke-width="3.6" stroke-linecap="round"/>
-                            <!-- Jarum Detik Merah -->
                             <line x1="-4" y1="-5" x2="16" y2="14" stroke="#EF4444" stroke-width="1.6" stroke-linecap="round"/>
-                            <!-- Titik Pusat Merah -->
                             <circle cx="0" cy="0" r="3.2" fill="#EF4444"/>
                         </g>
                     </svg>
@@ -276,7 +251,7 @@
                                 class="w-full pl-4 pr-11 py-3 text-sm font-semibold bg-white/85 border border-white rounded-2xl text-[#0F3D52] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F3D52]/25 shadow-sm">
                             <button type="button" onclick="toggleLihatPin()" aria-label="Tampilkan atau sembunyikan PIN"
                                 class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#0F3D52]/65 hover:text-[#0F3D52] transition">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                                 </svg>
@@ -341,6 +316,12 @@
                     <span>Detail Rekap</span>
                 </button>
                 <div class="flex items-center gap-2">
+                    <button type="button" id="btnInstallPWA" onclick="installAplikasiPWA()" title="Install Aplikasi" aria-label="Install Aplikasi"
+                        class="hidden w-10 h-10 rounded-full deep-teal text-white flex items-center justify-center shadow-sm transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                    </button>
                     <button type="button" onclick="salinRingkasan()" title="Salin Ringkasan WA" aria-label="Salin Ringkasan"
                         class="w-10 h-10 rounded-full bg-white/85 hover:bg-white text-[#0F3D52] flex items-center justify-center shadow-sm transition active:scale-95">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -530,6 +511,77 @@
                     </div>
                 </div>
 
+                <!-- KARTU ESTIMASI TAX PPh 21 -->
+                <div class="bg-white rounded-[28px] p-5 soft-card-shadow border border-white space-y-3.5">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                        <div>
+                            <h4 class="text-xs font-extrabold text-[#0F3D52] uppercase tracking-wider">Estimasi Tax PPh 21</h4>
+                            <p class="text-[10px] text-slate-500 mt-0.5">Simulasi potongan pajak atas upah lembur</p>
+                        </div>
+                        <span id="taxModeBadge" class="text-[10px] font-bold bg-[#E3F2F8] text-[#0F3D52] px-2.5 py-1 rounded-full">Flat %</span>
+                    </div>
+
+                    <!-- Mode Hitung & Referensi PTKP -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="taxMode" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Mode Pajak</label>
+                            <select id="taxMode" onchange="simpanPengaturanPajak()" class="w-full px-3 py-2 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl text-[#0F3D52] focus:outline-none">
+                                <option value="flat">Flat / Tarif Efektif (%)</option>
+                                <option value="grossup">Gross-Up (Tunj. Pajak)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="taxPtkp" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Ref. Status PTKP</label>
+                            <select id="taxPtkp" onchange="simpanPengaturanPajak()" class="w-full px-3 py-2 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl text-[#0F3D52] focus:outline-none">
+                                <option value="TK/0">TK/0</option>
+                                <option value="K/0">K/0</option>
+                                <option value="K/1">K/1</option>
+                                <option value="K/2">K/2</option>
+                                <option value="K/3">K/3</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Preset Cepat Persentase Pajak + Input Manual -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase">Tarif Pajak (%)</span>
+                            <span id="taxRateLabel" class="text-[11px] font-extrabold text-[#0F3D52] tabular-nums">5%</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-1.5 mb-2">
+                            <button type="button" onclick="setQuickTax(0)" data-tax="0" class="tax-chip py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F8FA] text-[#0F3D52] border border-[#CFE4EC] transition">0%</button>
+                            <button type="button" onclick="setQuickTax(5)" data-tax="5" class="tax-chip py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F8FA] text-[#0F3D52] border border-[#CFE4EC] transition">5%</button>
+                            <button type="button" onclick="setQuickTax(10)" data-tax="10" class="tax-chip py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F8FA] text-[#0F3D52] border border-[#CFE4EC] transition">10%</button>
+                            <button type="button" onclick="setQuickTax(15)" data-tax="15" class="tax-chip py-1.5 rounded-xl text-[11px] font-bold bg-[#F2F8FA] text-[#0F3D52] border border-[#CFE4EC] transition">15%</button>
+                        </div>
+                        <div class="relative">
+                            <input type="number" id="taxRateInput" step="0.1" min="0" max="50" value="5" oninput="simpanPengaturanPajak()" placeholder="Ketik tarif manual..."
+                                class="w-full px-3.5 py-2 text-xs font-bold bg-[#F2F8FA] border border-[#CFE4EC] rounded-xl text-[#0F3D52] focus:outline-none tabular-nums">
+                            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400">%</span>
+                        </div>
+                    </div>
+
+                    <!-- Output Perhitungan Pajak -->
+                    <div class="bg-[#F2F8FA] rounded-2xl p-3.5 space-y-2 text-xs tabular-nums border border-[#E0EEF3]">
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">Jumlah Bruto U. Lembur</span>
+                            <span id="taxBrutoVal" class="font-bold text-[#0F3D52]">Rp 0</span>
+                        </div>
+                        <div id="taxTunjRow" class="hidden justify-between text-emerald-700">
+                            <span>Tunjangan Pajak (Gross-Up)</span>
+                            <span id="taxTunjVal" class="font-bold">+ Rp 0</span>
+                        </div>
+                        <div class="flex justify-between text-rose-600">
+                            <span>Estimasi Pajak PPh 21</span>
+                            <span id="taxPotVal" class="font-bold">- Rp 0</span>
+                        </div>
+                        <div class="flex justify-between pt-2 border-t border-[#CFE4EC] text-sm font-extrabold text-[#0F3D52]">
+                            <span>Estimasi Netto Lembur</span>
+                            <span id="taxNettoVal" class="text-emerald-700">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Tombol Unduh Rekap PDF -->
                 <button type="button" onclick="unduhRekapPDF()" class="w-full py-3.5 rounded-full deep-teal text-white text-xs font-bold shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -674,7 +726,7 @@
                 </button>
             </div>
 
-            <!-- Upload Foto Profil (Auto Resize <= 200 KB) -->
+            <!-- Upload Foto Profil (Auto Resize max 400x400 JPEG 0.72, <= 200 KB) -->
             <div class="flex items-center gap-3.5 bg-[#F2F8FA] rounded-2xl p-3 border border-[#E0EEF3]">
                 <div class="w-16 h-16 rounded-2xl bg-white border border-[#CFE4EC] overflow-hidden flex items-center justify-center shrink-0">
                     <img id="modalAvatarPreview" src="" alt="Preview" class="hidden w-full h-full object-cover">
@@ -755,7 +807,7 @@
         </div>
     </div>
 
-    <!-- Modal Konfirmasi Hapus Log Lembur -->
+    <!-- Modal Konfirmasi Hapus Log Lembur (Tanpa confirm()) -->
     <div id="modalHapusLog" class="fixed inset-0 bg-[#0F3D52]/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl p-5 w-full max-w-xs space-y-4 shadow-2xl">
             <div class="space-y-1.5">
@@ -783,7 +835,7 @@
         </div>
 
         <h2 style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 8px 0;">Rincian Perhitungan Upah Lembur Bruto</h2>
-        <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 18px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px;">
             <thead>
                 <tr style="background: #E8F2F6; border-bottom: 1.5px solid #0F3D52;">
                     <th style="text-align: left; padding: 8px;">Komponen</th>
@@ -793,6 +845,11 @@
                 </tr>
             </thead>
             <tbody id="pdfTableBody"></tbody>
+        </table>
+
+        <h2 style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 8px 0;">Estimasi Tax PPh 21 &amp; Netto Lembur</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px;">
+            <tbody id="pdfTaxBody"></tbody>
         </table>
 
         <h2 style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 8px 0;">Ringkasan Jam Lembur</h2>
@@ -810,8 +867,8 @@
         (function () {
             'use strict';
 
-            const AUTH_SESSION_KEY = 'rekap_lembur_session_v10';
-            const STORAGE_KEY = 'rekap_lembur_bruto_v10_nov2026';
+            const AUTH_SESSION_KEY = 'rekap_lembur_session_v11';
+            const STORAGE_KEY = 'rekap_lembur_bruto_v11_nov2026';
             const PHOTO_STORAGE_KEY = 'rekap_lembur_profile_photo';
             const NAMA_BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             const NAMA_HARI_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
@@ -846,7 +903,7 @@
             let appState = null;
             let toastTimer = null;
             let summaryText = '';
-
+            let deferredInstallPrompt = null;
             const $ = (id) => document.getElementById(id);
             const setText = (id, v) => { const el = $(id); if (el) el.textContent = v; };
 
@@ -865,6 +922,11 @@
                         tulmt: 8160,
                         makanLembur: 15900,
                         transportLembur: 7000
+                    },
+                    pajak: {
+                        mode: 'flat',
+                        ptkp: 'K/3',
+                        rate: 5
                     },
                     logs: [
                         { id: 'n02', tanggal: '2026-11-02', jenisHari: 'kerja_biasa', jamAktual: 3 },
@@ -957,53 +1019,31 @@
 
             function simpanFotoPermanen(dataUrl) {
                 try {
-                    if (dataUrl) {
-                        localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl);
-                    } else {
-                        localStorage.removeItem(PHOTO_STORAGE_KEY);
-                    }
+                    if (dataUrl) localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl);
+                    else localStorage.removeItem(PHOTO_STORAGE_KEY);
                     return true;
                 } catch (e) {
-                    toast('Gagal menyimpan foto: dibatasi oleh browser/sandbox preview.');
+                    toast('Gagal menyimpan foto: dibatasi oleh browser/sandbox.');
                     return false;
                 }
             }
 
             function muatFotoPermanen() {
-                try {
-                    return localStorage.getItem(PHOTO_STORAGE_KEY) || '';
-                } catch (e) {
-                    return '';
-                }
+                try { return localStorage.getItem(PHOTO_STORAGE_KEY) || ''; }
+                catch (e) { return ''; }
             }
 
             function muatFotoProfil() {
                 const foto = muatFotoPermanen();
-                const heroImg = $('heroAvatarImg');
-                const heroSvg = $('heroAvatarSvg');
+                const heroImg = $('heroAvatarImg'), heroSvg = $('heroAvatarSvg');
                 if (heroImg && heroSvg) {
-                    if (foto) {
-                        heroImg.src = foto;
-                        heroImg.classList.remove('hidden');
-                        heroSvg.classList.add('hidden');
-                    } else {
-                        heroImg.src = '';
-                        heroImg.classList.add('hidden');
-                        heroSvg.classList.remove('hidden');
-                    }
+                    if (foto) { heroImg.src = foto; heroImg.classList.remove('hidden'); heroSvg.classList.add('hidden'); }
+                    else { heroImg.src = ''; heroImg.classList.add('hidden'); heroSvg.classList.remove('hidden'); }
                 }
-                const modalImg = $('modalAvatarPreview');
-                const modalSvg = $('modalAvatarSvg');
+                const modalImg = $('modalAvatarPreview'), modalSvg = $('modalAvatarSvg');
                 if (modalImg && modalSvg) {
-                    if (foto) {
-                        modalImg.src = foto;
-                        modalImg.classList.remove('hidden');
-                        modalSvg.classList.add('hidden');
-                    } else {
-                        modalImg.src = '';
-                        modalImg.classList.add('hidden');
-                        modalSvg.classList.remove('hidden');
-                    }
+                    if (foto) { modalImg.src = foto; modalImg.classList.remove('hidden'); modalSvg.classList.add('hidden'); }
+                    else { modalImg.src = ''; modalImg.classList.add('hidden'); modalSvg.classList.remove('hidden'); }
                 }
                 return foto;
             }
@@ -1025,7 +1065,8 @@
                                     dept: (p.profil && p.profil.dept) || def.profil.dept,
                                     bagian: (p.profil && p.profil.bagian) || def.profil.bagian
                                 },
-                                tarif: { ...def.tarif, ...p.tarif }
+                                tarif: { ...def.tarif, ...p.tarif },
+                                pajak: { ...def.pajak, ...(p.pajak || {}) }
                             };
                             return;
                         }
@@ -1035,27 +1076,21 @@
                 simpanState();
             }
 
-            // ===== RENDER PROFIL & AVATAR =====
+            // ===== PROFIL & AVATAR =====
             function renderProfilHero() {
                 const p = appState.profil;
                 const namaLines = (p.nama || 'Karyawan').trim().split(/\s+/);
                 const heroNamaEl = $('heroNama');
                 if (heroNamaEl) {
-                    if (namaLines.length >= 2) {
-                        heroNamaEl.innerHTML = `${namaLines[0]}<br>${namaLines.slice(1).join(' ')}`;
-                    } else {
-                        heroNamaEl.textContent = p.nama;
-                    }
+                    heroNamaEl.innerHTML = namaLines.length >= 2 ? `${namaLines[0]}<br>${namaLines.slice(1).join(' ')}` : p.nama;
                 }
                 setText('heroSub1', `NPK ${p.npk} • ${p.dept}`);
                 setText('heroSub2', p.bagian);
                 muatFotoProfil();
             }
 
-            // ===== MODAL PROFIL & AKUN =====
             window.bukaModalProfil = function () {
-                const p = appState.profil;
-                const a = appState.akun;
+                const p = appState.profil, a = appState.akun;
                 $('profNama').value = p.nama || '';
                 $('profNpk').value = p.npk || '';
                 $('profDept').value = p.dept || '';
@@ -1074,22 +1109,6 @@
                 $('modalProfil').classList.remove('flex');
             };
 
-            function updateModalAvatarPreview() {
-                const img = $('modalAvatarPreview');
-                const svg = $('modalAvatarSvg');
-                const src = tempFotoDataUrl || muatFotoPermanen();
-                if (!img || !svg) return;
-                if (src) {
-                    img.src = src;
-                    img.classList.remove('hidden');
-                    svg.classList.add('hidden');
-                } else {
-                    img.src = '';
-                    img.classList.add('hidden');
-                    svg.classList.remove('hidden');
-                }
-            }
-
             window.hapusFotoProfil = function () {
                 tempFotoDataUrl = '';
                 $('inputFotoProfil').value = '';
@@ -1107,30 +1126,23 @@
                     const img = new Image();
                     img.onload = function () {
                         const maxDim = 400;
-                        let w = img.width;
-                        let h = img.height;
+                        let w = img.width, h = img.height;
                         if (w > maxDim || h > maxDim) {
                             if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
                             else { w = Math.round((w * maxDim) / h); h = maxDim; }
                         }
-
                         const canvas = document.createElement('canvas');
-                        canvas.width = w;
-                        canvas.height = h;
+                        canvas.width = w; canvas.height = h;
                         const ctx = canvas.getContext('2d');
                         ctx.clearRect(0, 0, w, h);
                         ctx.drawImage(img, 0, 0, w, h);
-
                         const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
                         const kb = Math.max(1, Math.round(((dataUrl.length - 'data:image/jpeg;base64,'.length) * 0.75) / 1024));
                         tempFotoDataUrl = dataUrl;
-
                         if (simpanFotoPermanen(dataUrl)) {
                             muatFotoProfil();
                             setText('fotoStatusText', `Tersimpan (~${kb} KB)`);
                             toast(`Foto profil tersimpan (~${kb} KB)!`);
-                        } else {
-                            updateModalAvatarPreview();
                         }
                     };
                     img.src = ev.target.result;
@@ -1150,7 +1162,6 @@
                     username: $('akunUsername').value.trim() || 'user',
                     pin: $('akunPin').value.trim() || 'user'
                 };
-                // Hanya simpan foto jika ada upload baru; jangan hapus/timpa jika tidak ada upload baru
                 if (tempFotoDataUrl) {
                     simpanFotoPermanen(tempFotoDataUrl);
                     tempFotoDataUrl = '';
@@ -1195,6 +1206,7 @@
                 $('mainApp').classList.remove('hidden');
                 renderProfilHero();
                 muatFotoProfil();
+                renderFormPajak();
                 renderSemua();
             }
 
@@ -1226,8 +1238,7 @@
             };
 
             window.bukaModalPeriode = function () {
-                const selB = $('pilihBulanModal');
-                selB.innerHTML = NAMA_BULAN.map((n, i) => `<option value="${i}" ${i === currentMonth ? 'selected' : ''}>${n}</option>`).join('');
+                $('pilihBulanModal').innerHTML = NAMA_BULAN.map((n, i) => `<option value="${i}" ${i === currentMonth ? 'selected' : ''}>${n}</option>`).join('');
                 $('pilihTahunModal').value = String(currentYear);
                 $('modalPeriode').classList.remove('hidden');
                 $('modalPeriode').classList.add('flex');
@@ -1263,8 +1274,7 @@
                 editingLogId = target.id;
                 selectedDate = target.tanggal;
                 const [y, m] = target.tanggal.split('-').map(Number);
-                currentYear = y;
-                currentMonth = m - 1;
+                currentYear = y; currentMonth = m - 1;
                 renderDatePicker();
                 muatFormDariTanggal(target.tanggal);
                 const jamInput = $('inputJamManual');
@@ -1363,29 +1373,13 @@
                 setText('selectedDateInfo', `${info.namaHari}, ${String(info.d).padStart(2, '0')} ${NAMA_BULAN[info.m - 1].slice(0, 3)} ${info.y}`);
                 const existing = appState.logs.find(l => l.tanggal === iso);
                 const badge = $('selectedDateBadge');
-
                 if (badge) {
-                    if (info.libur) {
-                        badge.textContent = `Libur: ${info.libur}`;
-                        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
-                    } else if (info.isWeekend) {
-                        badge.textContent = 'Akhir Pekan';
-                        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
-                    } else {
-                        badge.textContent = 'Kerja Biasa';
-                        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#0F3D52] border border-[#CFE4EC]';
-                    }
+                    if (info.libur) { badge.textContent = `Libur: ${info.libur}`; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700'; }
+                    else if (info.isWeekend) { badge.textContent = 'Akhir Pekan'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800'; }
+                    else { badge.textContent = 'Kerja Biasa'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#0F3D52] border border-[#CFE4EC]'; }
                 }
-
-                if (existing) {
-                    $('inputJenisHari').value = existing.jenisHari;
-                    $('inputJamManual').value = existing.jamAktual;
-                    editingLogId = existing.id;
-                } else {
-                    $('inputJenisHari').value = info.libur ? 'libur_resmi' : (info.isWeekend ? 'libur_mingguan' : 'kerja_biasa');
-                    $('inputJamManual').value = '';
-                    editingLogId = null;
-                }
+                if (existing) { $('inputJenisHari').value = existing.jenisHari; $('inputJamManual').value = existing.jamAktual; editingLogId = existing.id; }
+                else { $('inputJenisHari').value = info.libur ? 'libur_resmi' : (info.isWeekend ? 'libur_mingguan' : 'kerja_biasa'); $('inputJamManual').value = ''; editingLogId = null; }
                 updateEditLogBanner();
                 updateChipHighlight();
                 window.updatePreviewInput();
@@ -1395,7 +1389,6 @@
                 const jenis = $('inputJenisHari').value;
                 const info = infoTanggal(selectedDate);
                 let msg = '', saran = null;
-
                 if (info.libur && jenis !== 'libur_resmi') {
                     msg = `Pengingat: ${selectedDate} tercatat Libur Nasional (${info.libur}). Anda tetap bisa menyimpan jika kalender perusahaan berbeda.`;
                     saran = 'libur_resmi';
@@ -1406,23 +1399,13 @@
                     msg = `Pengingat: ${selectedDate} adalah hari ${info.namaHari} (hari kerja standar). Anda tetap bisa menyimpan jika sesuai jadwal shift/perusahaan.`;
                     saran = 'kerja_biasa';
                 }
-
                 const box = $('peringatanHariBox');
-                if (msg && box) {
-                    saranJenisHari = saran;
-                    setText('peringatanHariText', msg);
-                    box.classList.remove('hidden');
-                } else if (box) {
-                    saranJenisHari = null;
-                    box.classList.add('hidden');
-                }
+                if (msg && box) { saranJenisHari = saran; setText('peringatanHariText', msg); box.classList.remove('hidden'); }
+                else if (box) { saranJenisHari = null; box.classList.add('hidden'); }
             }
 
             window.sesuaikanJenisHariOtomatis = function () {
-                if (saranJenisHari) {
-                    $('inputJenisHari').value = saranJenisHari;
-                    window.updatePreviewInput();
-                }
+                if (saranJenisHari) { $('inputJenisHari').value = saranJenisHari; window.updatePreviewInput(); }
             };
 
             window.setQuickJam = function (val) {
@@ -1458,18 +1441,10 @@
                 const idx = idxByEdit >= 0 ? idxByEdit : idxByDate;
 
                 if (jam <= 0) {
-                    if (idx >= 0) {
-                        appState.logs.splice(idx, 1);
-                        toast('Log tanggal dihapus.');
-                    }
+                    if (idx >= 0) { appState.logs.splice(idx, 1); toast('Log tanggal dihapus.'); }
                 } else {
-                    if (idx >= 0) {
-                        appState.logs[idx] = { ...appState.logs[idx], tanggal: selectedDate, jenisHari: jenis, jamAktual: jam };
-                        toast(`Diperbarui: ${selectedDate} (${jam} jam)`);
-                    } else {
-                        appState.logs.push({ id: 'l_' + Date.now(), tanggal: selectedDate, jenisHari: jenis, jamAktual: jam });
-                        toast(`Tersimpan: ${selectedDate} (${jam} jam)`);
-                    }
+                    if (idx >= 0) { appState.logs[idx] = { ...appState.logs[idx], tanggal: selectedDate, jenisHari: jenis, jamAktual: jam }; toast(`Diperbarui: ${selectedDate} (${jam} jam)`); }
+                    else { appState.logs.push({ id: 'l_' + Date.now(), tanggal: selectedDate, jenisHari: jenis, jamAktual: jam }); toast(`Tersimpan: ${selectedDate} (${jam} jam)`); }
                     appState.logs.sort((a, b) => a.tanggal.localeCompare(b.tanggal));
                 }
                 editingLogId = null;
@@ -1524,6 +1499,43 @@
                 setText('btnSubmitKor', '+ Simpan Koreksi');
             };
 
+            // ===== PAJAK PPh 21 =====
+            function renderFormPajak() {
+                const pj = appState.pajak || { mode: 'flat', ptkp: 'K/3', rate: 5 };
+                if ($('taxMode')) $('taxMode').value = pj.mode;
+                if ($('taxPtkp')) $('taxPtkp').value = pj.ptkp;
+                if ($('taxRateInput')) $('taxRateInput').value = pj.rate;
+                updateTaxChipHighlight();
+            }
+
+            function updateTaxChipHighlight() {
+                const rateVal = String((appState.pajak && appState.pajak.rate) ?? 5);
+                document.querySelectorAll('.tax-chip').forEach(c => {
+                    const active = String(c.getAttribute('data-tax')) === rateVal;
+                    c.classList.toggle('deep-teal', active);
+                    c.classList.toggle('text-white', active);
+                    c.classList.toggle('bg-[#F2F8FA]', !active);
+                    c.classList.toggle('text-[#0F3D52]', !active);
+                });
+            }
+
+            window.setQuickTax = function (val) {
+                if ($('taxRateInput')) $('taxRateInput').value = val;
+                window.simpanPengaturanPajak();
+            };
+
+            window.simpanPengaturanPajak = function () {
+                const rate = Math.max(0, Math.min(50, parseFloat($('taxRateInput').value) || 0));
+                appState.pajak = {
+                    mode: $('taxMode').value,
+                    ptkp: $('taxPtkp').value,
+                    rate: rate
+                };
+                updateTaxChipHighlight();
+                simpanState();
+                renderSemua();
+            };
+
             // ===== TARIF =====
             function renderFormTarif() {
                 const t = appState.tarif;
@@ -1547,17 +1559,14 @@
             };
 
             window.resetDataAwal = function () {
-                const prevAkun = appState.akun;
-                const prevProfil = appState.profil;
+                const prevAkun = appState.akun, prevProfil = appState.profil;
                 appState = buatDataAwal();
                 appState.akun = prevAkun;
                 appState.profil = prevProfil;
-                currentYear = 2026;
-                currentMonth = 10;
-                selectedDate = '2026-11-05';
-                editingLogId = null;
+                currentYear = 2026; currentMonth = 10; selectedDate = '2026-11-05'; editingLogId = null;
                 simpanState();
                 renderFormTarif();
+                renderFormPajak();
                 renderDatePicker();
                 muatFormDariTanggal(selectedDate);
                 renderSemua();
@@ -1568,6 +1577,7 @@
             function renderSemua() {
                 const t = appState.tarif;
                 const p = appState.profil;
+                const pj = appState.pajak || { mode: 'flat', ptkp: 'K/3', rate: 5 };
                 const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
                 const logsBulan = appState.logs.filter(l => l.tanggal.startsWith(prefix));
                 const korBulan = appState.koreksi.filter(k => k.tanggal.startsWith(prefix));
@@ -1585,13 +1595,10 @@
                         logList.innerHTML = logsBulan.map(l => {
                             const info = infoTanggal(l.tanggal);
                             const tul = hitungJamTUL(l.jenisHari, l.jamAktual);
-                            hariLbr++;
-                            totalJamAkt += l.jamAktual;
-                            totalTulUtama += tul;
+                            hariLbr++; totalJamAkt += l.jamAktual; totalTulUtama += tul;
                             if (l.jenisHari === 'kerja_biasa') { kbH++; kbJ += l.jamAktual; kbT += tul; }
                             else if (l.jenisHari === 'libur_mingguan') { lmH++; lmJ += l.jamAktual; lmT += tul; }
                             else { lrH++; lrJ += l.jamAktual; lrT += tul; }
-
                             const isEditingRow = editingLogId === l.id;
                             return `
                                 <div class="bg-white rounded-2xl px-3.5 py-3 border ${isEditingRow ? 'border-[#0F3D52] ring-2 ring-[#7FC4DD]/40' : 'border-[#E0EEF3]'} flex items-center justify-between gap-2 transition">
@@ -1630,10 +1637,7 @@
                         korEl.innerHTML = `<div class="bg-white rounded-2xl p-4 text-center text-xs text-slate-400">Tidak ada koreksi di bulan ini.</div>`;
                     } else {
                         korEl.innerHTML = korBulan.map(k => {
-                            korTul += Number(k.jamTul) || 0;
-                            korMkn += Number(k.makanRp) || 0;
-                            korTrn += Number(k.transportRp) || 0;
-                            korPremi += Number(k.premiRp) || 0;
+                            korTul += Number(k.jamTul) || 0; korMkn += Number(k.makanRp) || 0; korTrn += Number(k.transportRp) || 0; korPremi += Number(k.premiRp) || 0;
                             return `
                                 <div class="bg-white rounded-2xl p-4 border border-amber-200 flex items-center justify-between gap-2">
                                     <div>
@@ -1663,6 +1667,19 @@
                 const bruttoT = bruttoU + bruttoK;
                 const totalTulAll = totalTulUtama + korTul;
 
+                // Perhitungan Estimasi Tax PPh 21
+                const r = (Number(pj.rate) || 0) / 100;
+                let tunjPajak = 0, potPajak = 0, nettoLembur = bruttoT;
+                if (pj.mode === 'grossup' && r > 0 && r < 1) {
+                    const grossWithTax = Math.round(bruttoT / (1 - r));
+                    tunjPajak = grossWithTax - bruttoT;
+                    potPajak = tunjPajak;
+                    nettoLembur = bruttoT;
+                } else {
+                    potPajak = Math.round(bruttoT * r);
+                    nettoLembur = bruttoT - potPajak;
+                }
+
                 setText('kpiJamAktual', `${totalJamAkt} jam`);
                 setText('kpiJamTul', fmtJam(totalTulAll));
                 setText('kpiBrutoShort', fmtNum(bruttoT));
@@ -1674,13 +1691,25 @@
                 setText('r_premiUtama', fmtNum(prU)); setText('r_premiKor', fmtNum(prK)); setText('r_premiTotal', fmtNum(prU + prK));
                 setText('r_bruttoUtama', fmtNum(bruttoU)); setText('r_bruttoKor', fmtNum(bruttoK)); setText('r_bruttoTotal', fmtNum(bruttoT));
 
+                setText('taxModeBadge', pj.mode === 'grossup' ? 'Gross-Up' : 'Flat %');
+                setText('taxRateLabel', `${pj.rate}%`);
+                setText('taxBrutoVal', fmtRp(bruttoT));
+                setText('taxTunjVal', '+ ' + fmtRp(tunjPajak));
+                setText('taxPotVal', '- ' + fmtRp(potPajak));
+                setText('taxNettoVal', fmtRp(nettoLembur));
+                const tunjRow = $('taxTunjRow');
+                if (tunjRow) {
+                    if (pj.mode === 'grossup' && tunjPajak > 0) { tunjRow.classList.remove('hidden'); tunjRow.classList.add('flex'); }
+                    else { tunjRow.classList.add('hidden'); tunjRow.classList.remove('flex'); }
+                }
+
                 setText('blkTotalHeader', `${fmtJam(totalTulAll)} Jam`);
                 setText('blkKbHari', kbH); setText('blkKbJam', kbJ); setText('blkKbTul', fmtJam(kbT));
                 setText('blkLmHari', lmH); setText('blkLmJam', lmJ); setText('blkLmTul', fmtJam(lmT));
                 setText('blkLrHari', lrH); setText('blkLrJam', lrJ); setText('blkLrTul', fmtJam(lrT));
                 setText('blkKorTul', fmtJam(korTul));
 
-                // Update Print-Ready PDF Section
+                // Print-Ready PDF
                 setText('pdfPeriode', `Periode: ${NAMA_BULAN[currentMonth]} ${currentYear}`);
                 setText('pdfNama', p.nama);
                 setText('pdfMeta', `NPK ${p.npk} • ${p.dept} • ${p.bagian}`);
@@ -1693,6 +1722,16 @@
                         <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:7px 8px;">U. Transport Lembur</td><td style="text-align:right;padding:7px 8px;">${fmtNum(trnU)}</td><td style="text-align:right;padding:7px 8px;">${fmtNum(trnK)}</td><td style="text-align:right;padding:7px 8px;font-weight:700;">${fmtNum(trnU + trnK)}</td></tr>
                         <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:7px 8px;">U. Premi Hari Libur</td><td style="text-align:right;padding:7px 8px;">${fmtNum(prU)}</td><td style="text-align:right;padding:7px 8px;">${fmtNum(prK)}</td><td style="text-align:right;padding:7px 8px;font-weight:700;">${fmtNum(prU + prK)}</td></tr>
                         <tr style="background:#0F3D52;color:#ffffff;font-weight:800;"><td style="padding:10px 8px;">JUMLAH BRUTTO U. LEMBUR</td><td style="text-align:right;padding:10px 8px;">${fmtNum(bruttoU)}</td><td style="text-align:right;padding:10px 8px;">${fmtNum(bruttoK)}</td><td style="text-align:right;padding:10px 8px;">${fmtNum(bruttoT)}</td></tr>
+                    `;
+                }
+                const pdfTax = $('pdfTaxBody');
+                if (pdfTax) {
+                    pdfTax.innerHTML = `
+                        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 8px;">Mode / PTKP / Tarif</td><td style="text-align:right;padding:6px 8px;font-weight:600;">${pj.mode === 'grossup' ? 'Gross-Up' : 'Flat'} &bull; ${pj.ptkp} &bull; ${pj.rate}%</td></tr>
+                        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 8px;">Jumlah Bruto U. Lembur</td><td style="text-align:right;padding:6px 8px;">${fmtRp(bruttoT)}</td></tr>
+                        ${pj.mode === 'grossup' ? `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 8px;">Tunjangan Pajak (Gross-Up)</td><td style="text-align:right;padding:6px 8px;color:#047857;">+ ${fmtRp(tunjPajak)}</td></tr>` : ''}
+                        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px 8px;">Estimasi Pajak PPh 21</td><td style="text-align:right;padding:6px 8px;color:#e11d48;">- ${fmtRp(potPajak)}</td></tr>
+                        <tr style="background:#E8F2F6;font-weight:800;"><td style="padding:8px;">ESTIMASI NETTO LEMBUR</td><td style="text-align:right;padding:8px;color:#0F3D52;">${fmtRp(nettoLembur)}</td></tr>
                     `;
                 }
                 const pdfJam = $('pdfJamSummary');
@@ -1712,7 +1751,9 @@
                     `Jam Aktual: ${totalJamAkt} jam | Jam TUL: ${fmtJam(totalTulAll)}`,
                     `UTAMA  : ${fmtRp(bruttoU)}`,
                     `KOREKSI: ${fmtRp(bruttoK)}`,
-                    `TOTAL BRUTO: ${fmtRp(bruttoT)}`
+                    `TOTAL BRUTO: ${fmtRp(bruttoT)}`,
+                    `PPh 21 (${pj.mode === 'grossup' ? 'Gross-Up' : 'Flat'} ${pj.rate}%): -${fmtRp(potPajak)}`,
+                    `EST. NETTO : ${fmtRp(nettoLembur)}`
                 ].join('\n');
             }
 
@@ -1741,11 +1782,43 @@
                 toast('Ringkasan disalin!');
             }
 
+            // ===== PWA: INSTALL PROMPT & SERVICE WORKER =====
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                const btn = $('btnInstallPWA');
+                if (btn) btn.classList.remove('hidden');
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                const btn = $('btnInstallPWA');
+                if (btn) btn.classList.add('hidden');
+                toast('Aplikasi berhasil dipasang!');
+            });
+
+            window.installAplikasiPWA = async function () {
+                if (!deferredInstallPrompt) return;
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') toast('Memasang aplikasi...');
+                deferredInstallPrompt = null;
+                const btn = $('btnInstallPWA');
+                if (btn) btn.classList.add('hidden');
+            };
+
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js').catch(() => {});
+                });
+            }
+
             document.addEventListener('DOMContentLoaded', () => {
                 muatState();
                 muatFotoProfil();
                 renderProfilHero();
                 renderFormTarif();
+                renderFormPajak();
                 if ($('korTanggal')) $('korTanggal').value = '2026-11-30';
                 renderDatePicker();
                 muatFormDariTanggal(selectedDate);
