@@ -95,7 +95,7 @@
 </head>
 <body class="text-[#0F3D52] antialiased min-h-screen flex justify-center">
 
-    <!-- ================= 1. LOGIN SCREEN ================= -->
+    <!-- ================= 1. WELCOME / ENTRY SCREEN ================= -->
     <div id="loginScreen" class="fixed inset-0 z-50 sky-gradient overflow-y-auto">
         <div class="min-h-full w-full flex flex-col items-center justify-center px-6 py-10">
             <div class="w-full max-w-xs flex flex-col items-center">
@@ -186,37 +186,14 @@
                     </svg>
                 </div>
 
-                <div class="text-center mb-6">
+                <div class="text-center mb-7">
                     <h1 class="text-2xl font-extrabold tracking-tight text-[#0F3D52]">REKAP LEMBUR</h1>
                     <p class="text-xs font-semibold text-[#0F3D52]/75 mt-1">Union payroll mobile apps</p>
                 </div>
 
-                <form onsubmit="prosesLogin(event)" class="w-full space-y-3">
-                    <div>
-                        <label for="login-user" class="block text-[10px] font-bold text-[#0F3D52]/80 uppercase tracking-wider mb-1 pl-1">Username</label>
-                        <input type="text" id="login-user" required value="user" autocomplete="username"
-                            class="w-full px-4 py-3 text-sm font-semibold bg-white/85 backdrop-blur-sm border border-white rounded-2xl text-[#0F3D52] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0F3D52]/20">
-                    </div>
-                    <div>
-                        <label for="login-pass" class="block text-[10px] font-bold text-[#0F3D52]/80 uppercase tracking-wider mb-1 pl-1">PIN / Password</label>
-                        <div class="relative">
-                            <input type="password" id="login-pass" required placeholder="user" autocomplete="current-password"
-                                class="w-full px-4 py-3 pr-12 text-sm font-semibold bg-white/85 backdrop-blur-sm border border-white rounded-2xl text-[#0F3D52] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0F3D52]/20">
-                            <button type="button" onclick="toggleLihatPin()" aria-label="Lihat atau sembunyikan PIN"
-                                class="absolute right-3 top-1/2 -translate-y-1/2 text-[#0F3D52]/60 hover:text-[#0F3D52] p-1">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                    <p id="loginError" class="hidden text-center text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl py-2 px-3"></p>
-                    <button type="submit" class="w-full py-3.5 rounded-full deep-teal text-white text-sm font-bold shadow-md transition active:scale-[0.98]">
-                        Masuk Aplikasi
-                    </button>
-                    <p class="text-center text-[11px] text-[#0F3D52]/70 pt-1">Default: <strong>user / user</strong></p>
-                </form>
+                <button type="button" onclick="masukAplikasi()" class="w-full py-3.5 rounded-full deep-teal text-white text-sm font-bold shadow-md transition active:scale-[0.98]">
+                    Masuk
+                </button>
             </div>
         </div>
     </div>
@@ -227,7 +204,7 @@
         <!-- TOP HEADER & SUMMARY CARD -->
         <header class="sky-gradient rounded-b-[34px] px-5 pt-5 pb-6 text-[#0F3D52] shadow-sm">
             <div class="flex items-center justify-between gap-2 mb-4">
-                <button type="button" onclick="logoutAplikasi()" title="Keluar" aria-label="Logout"
+                <button type="button" onclick="logoutAplikasi()" title="Keluar" aria-label="Keluar"
                     class="w-10 h-10 rounded-full bg-white/65 hover:bg-white/90 flex items-center justify-center transition active:scale-95 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
@@ -244,7 +221,7 @@
                     </button>
                     <button type="button" onclick="bukaModalPeriode()" class="px-2 text-center min-w-[104px]">
                         <div class="text-[8px] font-extrabold tracking-widest uppercase text-[#0F3D52]/65 leading-none">REKAP LEMBUR</div>
-                        <div id="headerPeriodeBadge" class="text-xs font-extrabold text-[#0F3D52] leading-tight mt-0.5">November 2026</div>
+                        <div id="headerPeriodeBadge" class="text-xs font-extrabold text-[#0F3D52] leading-tight mt-0.5">Desember 2026</div>
                     </button>
                     <button type="button" onclick="gantiBulan(1)" aria-label="Bulan berikutnya"
                         class="w-7 h-7 rounded-full hover:bg-white/80 flex items-center justify-center transition active:scale-95">
@@ -260,7 +237,7 @@
                         class="w-10 h-10 rounded-full bg-white/65 hover:bg-white/90 flex items-center justify-center transition active:scale-95 font-extrabold text-sm text-[#0F3D52]">
                         ?
                     </button>
-                    <button type="button" onclick="bukaModalProfil()" title="Pengaturan Profil & Akun" aria-label="Pengaturan Profil"
+                    <button type="button" onclick="bukaModalProfil()" title="Pengaturan Profil" aria-label="Pengaturan Profil"
                         class="w-10 h-10 rounded-full bg-white/65 hover:bg-white/90 flex items-center justify-center transition active:scale-95">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
@@ -273,9 +250,9 @@
             <!-- Employee Profile Row -->
             <div class="flex items-center justify-between gap-4 mb-5">
                 <div class="min-w-0 flex-1">
-                    <h2 id="heroNama" class="text-xl font-extrabold leading-tight tracking-tight text-[#0F3D52]">Muhammad Kunaipi</h2>
-                    <p id="heroSub1" class="text-xs font-bold text-[#0F3D52]/80 mt-1">NPK 09415 &bull; OT / Workshop</p>
-                    <p id="heroSub2" class="text-[11px] font-medium text-[#0F3D52]/70">Digital Transformation &bull; Tool/Die Making</p>
+                    <h2 id="heroNama" class="text-xl font-extrabold leading-tight tracking-tight text-[#0F3D52]">Belum Diisi</h2>
+                    <p id="heroSub1" class="text-xs font-bold text-[#0F3D52]/80 mt-1">NPK - &bull; Dept -</p>
+                    <p id="heroSub2" class="text-[11px] font-medium text-[#0F3D52]/70">Divisi - &bull; Seksi -</p>
                 </div>
                 <button type="button" onclick="bukaModalProfil()" aria-label="Foto Profil"
                     class="w-16 h-16 rounded-2xl bg-white/75 border-2 border-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
@@ -289,15 +266,15 @@
             <!-- 3-Metric Summary Pill Card (Utama) -->
             <div class="bg-white/95 backdrop-blur-sm rounded-3xl px-3 py-3.5 soft-card-shadow grid grid-cols-3 divide-x divide-slate-100 text-center tabular-nums">
                 <div class="px-1">
-                    <div id="kpiJamAktual" class="text-sm font-extrabold text-[#0F3D52]">88 jam</div>
+                    <div id="kpiJamAktual" class="text-sm font-extrabold text-[#0F3D52]">0 jam</div>
                     <div class="text-[10px] font-medium text-slate-500 mt-0.5">Jam Aktual (Utama)</div>
                 </div>
                 <div class="px-1">
-                    <div id="kpiJamTul" class="text-sm font-extrabold text-[#0F3D52]">167.00</div>
+                    <div id="kpiJamTul" class="text-sm font-extrabold text-[#0F3D52]">0.00</div>
                     <div class="text-[10px] font-medium text-slate-500 mt-0.5">Jam TUL (Utama)</div>
                 </div>
                 <div class="px-1">
-                    <div id="kpiBrutoShort" class="text-sm font-extrabold text-emerald-700 whitespace-nowrap">11.128.263</div>
+                    <div id="kpiBrutoShort" class="text-sm font-extrabold text-emerald-700 whitespace-nowrap">0</div>
                     <div class="text-[10px] font-medium text-slate-500 mt-0.5">Bruto Utama (Rp)</div>
                 </div>
             </div>
@@ -311,10 +288,10 @@
                 <div class="bg-white rounded-[28px] p-5 soft-card-shadow border border-white space-y-4">
                     <div class="flex items-center justify-between gap-2">
                         <h3 class="text-sm font-extrabold text-[#0F3D52]">Input Lembur Utama</h3>
-                        <span id="labelBulanTahun" class="text-[11px] font-bold bg-[#EAF6FA] text-[#0F3D52] px-2.5 py-1 rounded-full">November 2026</span>
+                        <span id="labelBulanTahun" class="text-[11px] font-bold bg-[#EAF6FA] text-[#0F3D52] px-2.5 py-1 rounded-full">Desember 2026</span>
                     </div>
 
-                    <!-- Horizontal Scrollable Date Strip (1-30/31) -->
+                    <!-- Horizontal Scrollable Date Strip -->
                     <div id="horizontalDatePicker" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
 
                     <div class="flex items-center justify-between gap-2 text-[11px] bg-[#EAF6FA] rounded-2xl px-3.5 py-2.5 border border-[#D4EBF3]">
@@ -410,11 +387,11 @@
                 <div class="w-full bg-white rounded-[24px] px-4 py-3 soft-card-shadow border border-white flex items-center justify-between gap-3 text-xs">
                     <div class="min-w-0 flex-1 text-left">
                         <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Periode Perhitungan</div>
-                        <div id="infoPeriodeHitung" class="font-extrabold text-[#0F3D52] mt-0.5">01–30 Nov 2026</div>
+                        <div id="infoPeriodeHitung" class="font-extrabold text-[#0F3D52] mt-0.5">-</div>
                     </div>
                     <div class="shrink-0 text-right">
                         <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Est. Tgl Bayar</div>
-                        <div id="infoTglBayar" class="font-extrabold text-emerald-700 mt-0.5">10 Desember 2026</div>
+                        <div id="infoTglBayar" class="font-extrabold text-emerald-700 mt-0.5">-</div>
                     </div>
                 </div>
 
@@ -423,9 +400,9 @@
                     <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-[#F7FBFD]">
                         <div>
                             <h3 class="text-xs font-extrabold text-[#0F3D52] uppercase tracking-wider">RINCIAN LEMBUR BRUTO</h3>
-                            <p id="rekapPeriodeLabel" class="text-[11px] text-slate-500 mt-0.5">November 2026</p>
+                            <p id="rekapPeriodeLabel" class="text-[11px] text-slate-500 mt-0.5">Desember 2026</p>
                         </div>
-                        <span id="rekapMakanRateBadge" class="text-[10px] font-bold bg-[#EAF6FA] text-[#0F3D52] px-2.5 py-1 rounded-full tabular-nums">Makan 15.900</span>
+                        <span id="rekapMakanRateBadge" class="text-[10px] font-bold bg-[#EAF6FA] text-[#0F3D52] px-2.5 py-1 rounded-full tabular-nums">Makan 0</span>
                     </div>
                     <div class="overflow-x-auto w-full">
                         <table class="w-full text-[11px] text-left border-collapse">
@@ -441,7 +418,7 @@
                                 <tr>
                                     <td class="py-2.5 px-3 font-medium">
                                         U. Lembur GP
-                                        <div id="sub_gpCount" class="text-[9px] text-slate-400">167.00 / 5.50 TUL</div>
+                                        <div id="sub_gpCount" class="text-[9px] text-slate-400">0.00 / 0.00 TUL</div>
                                     </td>
                                     <td id="r_gpUtama" class="py-2.5 px-2 text-right text-slate-600 whitespace-nowrap">0</td>
                                     <td id="r_gpKor" class="py-2.5 px-2 text-right text-amber-600 font-semibold whitespace-nowrap">0</td>
@@ -450,7 +427,7 @@
                                 <tr>
                                     <td class="py-2.5 px-3 font-medium">
                                         U. Lembur MT
-                                        <div id="sub_mtCount" class="text-[9px] text-slate-400">167.00 / 5.50 TUL</div>
+                                        <div id="sub_mtCount" class="text-[9px] text-slate-400">0.00 / 0.00 TUL</div>
                                     </td>
                                     <td id="r_mtUtama" class="py-2.5 px-2 text-right text-slate-600 whitespace-nowrap">0</td>
                                     <td id="r_mtKor" class="py-2.5 px-2 text-right text-amber-600 font-semibold whitespace-nowrap">0</td>
@@ -459,7 +436,7 @@
                                 <tr>
                                     <td class="py-2.5 px-3 font-medium">
                                         U. Makan Lembur
-                                        <div id="sub_mknCount" class="text-[9px] text-slate-400">22x / 1x</div>
+                                        <div id="sub_mknCount" class="text-[9px] text-slate-400">0x / 0x</div>
                                     </td>
                                     <td id="r_mknUtama" class="py-2.5 px-2 text-right text-slate-600 whitespace-nowrap">0</td>
                                     <td id="r_mknKor" class="py-2.5 px-2 text-right text-amber-600 font-semibold whitespace-nowrap">0</td>
@@ -468,7 +445,7 @@
                                 <tr>
                                     <td class="py-2.5 px-3 font-medium">
                                         U. Transport Lembur
-                                        <div id="sub_trnCount" class="text-[9px] text-slate-400">22x / 0x</div>
+                                        <div id="sub_trnCount" class="text-[9px] text-slate-400">0x / 0x</div>
                                     </td>
                                     <td id="r_trnUtama" class="py-2.5 px-2 text-right text-slate-600 whitespace-nowrap">0</td>
                                     <td id="r_trnKor" class="py-2.5 px-2 text-right text-amber-600 font-semibold whitespace-nowrap">0</td>
@@ -516,7 +493,7 @@
                                 <option value="K/0">K/0</option>
                                 <option value="K/1">K/1</option>
                                 <option value="K/2">K/2</option>
-                                <option value="K/3" selected>K/3</option>
+                                <option value="K/3">K/3</option>
                             </select>
                         </div>
                     </div>
@@ -529,7 +506,7 @@
                             <button type="button" onclick="setQuickTax(15)" data-tax="15" class="tax-chip py-1.5 rounded-xl text-xs font-bold bg-[#EAF6FA] border border-[#B8DCEB]">15%</button>
                         </div>
                         <div class="relative w-full">
-                            <input type="number" id="taxRateInput" step="0.1" min="0" max="50" value="5" oninput="simpanPengaturanPajak()"
+                            <input type="number" id="taxRateInput" step="0.1" min="0" max="50" value="0" oninput="simpanPengaturanPajak()"
                                 class="w-full px-3.5 py-2 pr-8 text-xs font-bold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl tabular-nums">
                             <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-bold">%</span>
                         </div>
@@ -575,7 +552,7 @@
                         <div>
                             <h3 id="formKorTitle" class="text-sm font-extrabold text-[#0F3D52]">Input Koreksi / Rapel</h3>
                             <span id="korPayoutBadge" class="inline-flex items-center gap-1 mt-1 text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full">
-                                Masuk Slip: November 2026
+                                Masuk Slip: Desember 2026
                             </span>
                         </div>
                         <button type="button" id="btnBatalEditKor" onclick="resetFormKoreksi()" class="hidden text-xs font-bold text-rose-600 px-2 py-1">Batal</button>
@@ -588,7 +565,6 @@
                                 <label for="korTanggal" class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider">Tanggal Asal Lembur</label>
                                 <span class="text-[10px] font-medium text-slate-400">Bebas lintas bulan</span>
                             </div>
-                            <!-- No min/max locking so user can pick ANY previous month date -->
                             <input type="date" id="korTanggal" required
                                 class="w-full px-3.5 py-2.5 text-xs font-bold bg-[#EAF6FA] border border-[#B8DCEB] rounded-2xl text-[#0F3D52]">
                         </div>
@@ -643,7 +619,7 @@
 
                         <div>
                             <label for="korKeterangan" class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Keterangan (Opsional)</label>
-                            <input type="text" id="korKeterangan" placeholder="cth: Rapel lembur Oktober"
+                            <input type="text" id="korKeterangan" placeholder="Catatan koreksi / rapel..."
                                 class="w-full px-3.5 py-2.5 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-2xl text-[#0F3D52]">
                         </div>
 
@@ -669,7 +645,7 @@
                 </div>
             </section>
 
-            <!-- ================= TAB 4: TARIF (CLEAN, NO RESET BUTTON) ================= -->
+            <!-- ================= TAB 4: TARIF ================= -->
             <section id="tab-tarif" class="tab-panel space-y-4">
                 <div class="bg-white rounded-[28px] p-5 soft-card-shadow border border-white space-y-4">
                     <div class="flex items-center justify-between gap-2">
@@ -764,7 +740,7 @@
                     <span class="w-6 h-6 rounded-full deep-teal text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">1</span>
                     <div>
                         <div class="font-extrabold text-[#0F3D52]">Input Gaji Pokok di Tab Tarif</div>
-                        <p class="text-[11px] text-slate-600 mt-0.5">Buka <strong>Tarif</strong>, isi <strong>Upah Pokok</strong> (default <code>9594500</code>), lalu aktifkan <strong>Hitung Otomatis Tarif</strong> agar <strong>TULGP / Jam</strong> terisi otomatis. Sesuaikan <strong>TULMT / Jam</strong> (<code>8160</code>), <strong>Makan Lembur</strong> (<code>15900</code>), <strong>Transport Lembur</strong> (<code>7000</code>), dan <strong>Shift Malam</strong> (<code>9000</code>).</p>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Buka <strong>Tarif</strong>, isi <strong>Upah Pokok</strong>, lalu aktifkan <strong>Hitung Otomatis Tarif</strong> agar <strong>TULGP / Jam</strong> terisi otomatis, atau isi manual <strong>TULMT / Jam</strong>, <strong>Makan Lembur</strong>, <strong>Transport Lembur</strong>, dan <strong>Shift Malam</strong>.</p>
                     </div>
                 </li>
                 <li class="flex gap-2.5 bg-[#EAF6FA] rounded-2xl p-3 border border-[#D4EBF3]">
@@ -803,11 +779,11 @@
         </div>
     </div>
 
-    <!-- ================= MODAL PROFIL & AKUN ================= -->
+    <!-- ================= MODAL PROFIL ================= -->
     <div id="modalProfil" class="fixed inset-0 bg-[#0F3D52]/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-[28px] p-5 w-full max-w-sm space-y-4 shadow-2xl my-auto">
             <div class="flex items-center justify-between">
-                <h3 class="text-base font-extrabold text-[#0F3D52]">Pengaturan Profil &amp; Akun</h3>
+                <h3 class="text-base font-extrabold text-[#0F3D52]">Pengaturan Profil</h3>
                 <button type="button" onclick="tutupModalProfil()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">&times;</button>
             </div>
             <div class="flex items-center gap-3 bg-[#EAF6FA] rounded-2xl p-3 border border-[#D4EBF3]">
@@ -829,19 +805,15 @@
                     </div>
                 </div>
             </div>
-            <form onsubmit="simpanProfilDanAkun(event)" class="space-y-2.5">
-                <input type="text" id="profNama" required placeholder="Nama Lengkap" class="w-full px-3 py-2 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl">
+            <form onsubmit="simpanProfil(event)" class="space-y-2.5">
+                <input type="text" id="profNama" placeholder="Nama Lengkap" class="w-full px-3 py-2 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl">
                 <div class="grid grid-cols-2 gap-2">
-                    <input type="text" id="profNpk" required placeholder="NPK" class="w-full px-3 py-2 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl">
-                    <input type="text" id="profDivisi" required placeholder="Divisi" class="w-full px-3 py-2 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl">
+                    <input type="text" id="profNpk" placeholder="NPK" class="w-full px-3 py-2 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl">
+                    <input type="text" id="profDivisi" placeholder="Divisi" class="w-full px-3 py-2 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <input type="text" id="profDept" required placeholder="Departemen" class="w-full px-3 py-2 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl">
-                    <input type="text" id="profBagian" required placeholder="Seksi" class="w-full px-3 py-2 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl">
-                </div>
-                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
-                    <input type="text" id="akunUsername" required placeholder="Username" class="w-full px-3 py-2 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl">
-                    <input type="text" id="akunPin" required placeholder="PIN / Password" class="w-full px-3 py-2 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl">
+                    <input type="text" id="profDept" placeholder="Departemen" class="w-full px-3 py-2 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl">
+                    <input type="text" id="profBagian" placeholder="Seksi" class="w-full px-3 py-2 text-xs font-semibold bg-[#EAF6FA] border border-[#B8DCEB] rounded-xl">
                 </div>
                 <div class="flex gap-2 pt-2">
                     <button type="button" onclick="tutupModalProfil()" class="flex-1 py-2.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Batal</button>
@@ -926,17 +898,16 @@
             const KEY_TARIFF = 'tariff_config';
             const KEY_LEDGER = 'ledger_entries';
             const KEY_TAX = 'rekap_lembur_tax_v2';
-            const KEY_AKUN = 'rekap_lembur_akun_v2';
 
             const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             const BULAN_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
             const HARI_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
             const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
-            // Active State
-            let currentYear = 2026;
-            let currentMonth = 10; // November (0-indexed)
-            let selectedDate = '2026-11-02';
+            const now = new Date();
+            let currentYear = now.getFullYear();
+            let currentMonth = now.getMonth();
+            let selectedDate = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-01`;
             let showAllMonthsKor = false;
             let pendingDelete = null;
             let toastTimer = null;
@@ -945,7 +916,6 @@
             let tariffConfig = null;
             let ledgerEntries = null;
             let taxConfig = null;
-            let akunConfig = { username: 'user', pin: 'user' };
 
             // Helpers
             const $ = (id) => document.getElementById(id);
@@ -978,7 +948,6 @@
                 toastTimer = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2200);
             }
 
-            // Precise TULGP Rate (unrounded when autoCalc is enabled so 167 * 9594500/173 = 9,261,743 exact)
             function getEffectiveTulgp() {
                 if (tariffConfig.autoCalc) {
                     return (Number(tariffConfig.upahPokok) || 0) / 173;
@@ -986,75 +955,35 @@
                 return Number(tariffConfig.tulgp) || 0;
             }
 
-            // Default Baseline Data: November 2026
+            // Empty Baseline Data (No Default Seed)
             function defaultMeta() {
                 return {
-                    nama: 'Muhammad Kunaipi',
-                    npk: '09415',
-                    divisi: 'Digital Transformation',
-                    dept: 'OT / Workshop',
-                    bagian: 'Tool/Die Making',
-                    ptkpStatus: 'K3 / PERMANENT',
-                    period: '2026-11'
+                    nama: '',
+                    npk: '',
+                    divisi: '',
+                    dept: '',
+                    bagian: '',
+                    ptkpStatus: '',
+                    period: getActiveMonthKey()
                 };
             }
 
             function defaultTariff() {
-                const upahPokok = 9594500;
                 return {
-                    autoCalc: true,
-                    upahPokok,
-                    tulgp: upahPokok / 173,
-                    tulmt: 8160,
-                    makanLembur: 15900,
-                    transportLembur: 7000,
-                    shiftMalam: 9000,
-                    hariRayaNett: 90000,
+                    autoCalc: false,
+                    upahPokok: 0,
+                    tulgp: 0,
+                    tulmt: 0,
+                    makanLembur: 0,
+                    transportLembur: 0,
+                    shiftMalam: 0,
+                    hariRayaNett: 0,
                     premiLibur: 0
                 };
             }
 
             function defaultLedger() {
-                const daily_ot = [
-                    { id: 'n01', tanggal: '2026-11-02', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n02', tanggal: '2026-11-03', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n03', tanggal: '2026-11-04', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n04', tanggal: '2026-11-05', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n05', tanggal: '2026-11-06', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n06', tanggal: '2026-11-07', jenisHari: 'libur_mingguan', jamAktual: 7, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n07', tanggal: '2026-11-08', jenisHari: 'libur_mingguan', jamAktual: 1, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n08', tanggal: '2026-11-09', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n09', tanggal: '2026-11-10', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n10', tanggal: '2026-11-11', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n11', tanggal: '2026-11-12', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n12', tanggal: '2026-11-13', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n13', tanggal: '2026-11-14', jenisHari: 'libur_mingguan', jamAktual: 7, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n14', tanggal: '2026-11-15', jenisHari: 'libur_mingguan', jamAktual: 1, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n15', tanggal: '2026-11-16', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n16', tanggal: '2026-11-17', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n17', tanggal: '2026-11-18', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n18', tanggal: '2026-11-19', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n19', tanggal: '2026-11-20', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n20', tanggal: '2026-11-23', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n21', tanggal: '2026-11-24', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false },
-                    { id: 'n22', tanggal: '2026-11-25', jenisHari: 'kerja_biasa', jamAktual: 4, makan: true, transport: true, shiftMalam: false, hariRaya: false }
-                ];
-                const corrections = [
-                    {
-                        id: 'k_nov_seed',
-                        payoutMonth: '2026-11',
-                        originDate: '2026-10-28',
-                        dayType: 'libur_mingguan',
-                        actualHours: 2.75,
-                        tulHours: 5.50,
-                        meal: true,
-                        transport: false,
-                        nightShift: false,
-                        holiday: false,
-                        note: 'Rapel lembur Oktober'
-                    }
-                ];
-                return { daily_ot, corrections };
+                return { daily_ot: [], corrections: [] };
             }
 
             function hitungJamTUL(jenisHari, jam) {
@@ -1071,9 +1000,10 @@
             function loadJSON(key, fallback) {
                 try {
                     const raw = localStorage.getItem(key);
-                    if (!raw) return fallback;
+                    if (raw === null) return fallback;
                     const parsed = JSON.parse(raw);
-                    return { ...fallback, ...parsed };
+                    if (Array.isArray(fallback)) return Array.isArray(parsed) ? parsed : fallback;
+                    return { ...fallback, ...(parsed && typeof parsed === 'object' ? parsed : {}) };
                 } catch (e) {
                     return fallback;
                 }
@@ -1085,7 +1015,6 @@
                     localStorage.setItem(KEY_TARIFF, JSON.stringify(tariffConfig));
                     localStorage.setItem(KEY_LEDGER, JSON.stringify(ledgerEntries));
                     localStorage.setItem(KEY_TAX, JSON.stringify(taxConfig));
-                    localStorage.setItem(KEY_AKUN, JSON.stringify(akunConfig));
                 } catch (e) {}
             }
 
@@ -1093,14 +1022,17 @@
                 profileMeta = loadJSON(KEY_META, defaultMeta());
                 tariffConfig = loadJSON(KEY_TARIFF, defaultTariff());
                 ledgerEntries = loadJSON(KEY_LEDGER, defaultLedger());
-                if (Array.isArray(ledgerEntries.corrections)) {
+                if (!Array.isArray(ledgerEntries.daily_ot)) ledgerEntries.daily_ot = [];
+                if (!Array.isArray(ledgerEntries.corrections)) {
+                    ledgerEntries.corrections = [];
+                } else {
                     ledgerEntries.corrections = ledgerEntries.corrections.map((c) => ({
                         id: c.id || ('k_' + Date.now()),
-                        payoutMonth: c.payoutMonth || (c.originDate || c.tanggal || '2026-11').slice(0, 7),
-                        originDate: c.originDate || c.tanggal || '2026-10-28',
-                        dayType: c.dayType || c.jenisHari || 'libur_mingguan',
+                        payoutMonth: c.payoutMonth || (c.originDate || c.tanggal || getActiveMonthKey()).slice(0, 7),
+                        originDate: c.originDate || c.tanggal || selectedDate,
+                        dayType: c.dayType || c.jenisHari || 'kerja_biasa',
                         actualHours: Number(c.actualHours !== undefined ? c.actualHours : (c.jamAktual || 0)),
-                        tulHours: Number(c.tulHours !== undefined ? c.tulHours : hitungJamTUL(c.dayType || c.jenisHari || 'libur_mingguan', c.actualHours || c.jamAktual || 0)),
+                        tulHours: Number(c.tulHours !== undefined ? c.tulHours : hitungJamTUL(c.dayType || c.jenisHari || 'kerja_biasa', c.actualHours || c.jamAktual || 0)),
                         meal: c.meal !== undefined ? !!c.meal : !!c.makan,
                         transport: c.transport !== undefined ? !!c.transport : !!c.transport,
                         nightShift: c.nightShift !== undefined ? !!c.nightShift : !!c.shiftMalam,
@@ -1108,8 +1040,7 @@
                         note: c.note !== undefined ? c.note : (c.keterangan || '')
                     }));
                 }
-                taxConfig = loadJSON(KEY_TAX, { mode: 'flat', ptkp: 'K/3', rate: 5 });
-                akunConfig = loadJSON(KEY_AKUN, { username: 'user', pin: 'user' });
+                taxConfig = loadJSON(KEY_TAX, { mode: 'flat', ptkp: 'TK/0', rate: 0 });
                 saveAll();
             }
 
@@ -1128,21 +1059,10 @@
                 }
             }
 
-            // Auth
-            window.toggleLihatPin = () => {
-                const el = $('login-pass');
-                if (el) el.type = el.type === 'password' ? 'text' : 'password';
-            };
-            window.prosesLogin = (e) => {
-                e.preventDefault();
-                if ($('login-user').value.trim() === akunConfig.username && $('login-pass').value.trim() === akunConfig.pin) {
-                    try { localStorage.setItem(AUTH_KEY, '1'); } catch (err) {}
-                    $('loginError').classList.add('hidden');
-                    tampilkanApp();
-                } else {
-                    $('loginError').textContent = 'Username atau PIN salah.';
-                    $('loginError').classList.remove('hidden');
-                }
+            // Direct Entry / Exit (No Login Form)
+            window.masukAplikasi = () => {
+                try { localStorage.setItem(AUTH_KEY, '1'); } catch (err) {}
+                tampilkanApp();
             };
             window.logoutAplikasi = () => {
                 try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
@@ -1163,9 +1083,14 @@
             }
 
             function renderProfil() {
-                setText('heroNama', profileMeta.nama);
-                setText('heroSub1', `NPK ${profileMeta.npk} • ${profileMeta.dept}`);
-                setText('heroSub2', `${profileMeta.divisi} • ${profileMeta.bagian}`);
+                const nama = (profileMeta.nama || '').trim() || 'Belum Diisi';
+                const npk = (profileMeta.npk || '').trim() || '-';
+                const dept = (profileMeta.dept || '').trim() || '-';
+                const divisi = (profileMeta.divisi || '').trim() || '-';
+                const bagian = (profileMeta.bagian || '').trim() || '-';
+                setText('heroNama', nama);
+                setText('heroSub1', `NPK ${npk} • ${dept}`);
+                setText('heroSub2', `${divisi} • ${bagian}`);
                 muatFoto();
             }
 
@@ -1181,10 +1106,12 @@
 
             // Profil Modal
             window.bukaModalProfil = () => {
-                $('profNama').value = profileMeta.nama; $('profNpk').value = profileMeta.npk;
-                $('profDivisi').value = profileMeta.divisi; $('profDept').value = profileMeta.dept;
-                $('profBagian').value = profileMeta.bagian; $('akunUsername').value = akunConfig.username;
-                $('akunPin').value = akunConfig.pin; muatFoto();
+                $('profNama').value = profileMeta.nama || '';
+                $('profNpk').value = profileMeta.npk || '';
+                $('profDivisi').value = profileMeta.divisi || '';
+                $('profDept').value = profileMeta.dept || '';
+                $('profBagian').value = profileMeta.bagian || '';
+                muatFoto();
                 $('modalProfil').classList.remove('hidden'); $('modalProfil').classList.add('flex');
             };
             window.tutupModalProfil = () => { $('modalProfil').classList.add('hidden'); $('modalProfil').classList.remove('flex'); };
@@ -1227,13 +1154,14 @@
                 muatFoto();
                 toast('Foto dihapus.');
             };
-            window.simpanProfilDanAkun = (e) => {
+            window.simpanProfil = (e) => {
                 e.preventDefault();
-                profileMeta.nama = $('profNama').value.trim(); profileMeta.npk = $('profNpk').value.trim();
-                profileMeta.divisi = $('profDivisi').value.trim(); profileMeta.dept = $('profDept').value.trim();
+                profileMeta.nama = $('profNama').value.trim();
+                profileMeta.npk = $('profNpk').value.trim();
+                profileMeta.divisi = $('profDivisi').value.trim();
+                profileMeta.dept = $('profDept').value.trim();
                 profileMeta.bagian = $('profBagian').value.trim();
-                akunConfig = { username: $('akunUsername').value.trim() || 'user', pin: $('akunPin').value.trim() || 'user' };
-                saveAll(); renderProfil(); renderSemua(); window.tutupModalProfil(); toast('Profil & akun diperbarui.');
+                saveAll(); renderProfil(); renderSemua(); window.tutupModalProfil(); toast('Profil diperbarui.');
             };
 
             // Navigation & Period
@@ -1436,7 +1364,7 @@
                 window.tutupModalHapusLog(); saveAll(); renderDatePicker(); renderSemua(); toast('Data dihapus.');
             };
 
-            // Cross-Month Corrections (payoutMonth !== originDate allowed)
+            // Cross-Month Corrections
             window.toggleSemuaBulanKor = () => {
                 showAllMonthsKor = !showAllMonthsKor;
                 const btn = $('btnToggleAllKor');
@@ -1514,7 +1442,7 @@
                 if (!k) return;
                 $('korEditId').value = k.id;
                 $('korTanggal').value = k.originDate;
-                $('korJenisHari').value = k.dayType || 'libur_mingguan';
+                $('korJenisHari').value = k.dayType || 'kerja_biasa';
                 $('korJamAktual').value = k.actualHours || 0;
                 $('korMakanLbr').checked = !!k.meal;
                 $('korTransLbr').checked = !!k.transport;
@@ -1545,7 +1473,7 @@
                 window.updatePreviewKoreksi();
             };
 
-            // Tariff Controls (Clean, No Reset Button)
+            // Tariff Controls
             function formatTulgpDisplay(val) {
                 return (Math.round(val * 10) / 10).toString().replace('.', ',');
             }
@@ -1635,7 +1563,6 @@
                 setText('rekapMakanRateBadge', `Makan ${fmtNum(t.makanLembur)}`);
                 setText('korPayoutBadge', `Masuk Slip: ${BULAN[currentMonth]} ${currentYear}`);
 
-                // Render Daily OT List with Daily Total
                 let totalJamU = 0, tulU = 0, mknCntU = 0, trnCntU = 0, smCnt = 0, hrCnt = 0;
                 $('listLogSingkat').innerHTML = logsB.length === 0
                     ? `<div class="bg-white rounded-2xl p-4 text-center text-xs text-slate-400">Belum ada log lembur di bulan ini.</div>`
@@ -1671,7 +1598,6 @@
                         </div>`;
                     }).join('');
 
-                // Calculate Correction Totals for Active Slip
                 let tulK = 0, mknCntK = 0, trnCntK = 0;
                 korForSlip.forEach(k => {
                     tulK += Number(k.tulHours !== undefined ? k.tulHours : hitungJamTUL(k.dayType, k.actualHours));
@@ -1681,7 +1607,6 @@
                     if (k.holiday) hrCnt++;
                 });
 
-                // Render Correction Log List
                 $('listKoreksi').innerHTML = korForList.length === 0
                     ? `<div class="bg-white rounded-2xl p-4 text-center text-xs text-slate-400">Belum ada log koreksi untuk slip ini.</div>`
                     : korForList.map(k => {
@@ -1707,7 +1632,6 @@
                         </div>`;
                     }).join('');
 
-                // Exact Financial Breakdown (Utama | Koreksi | Total)
                 const gpU = Math.round(tulU * tulgpRate);
                 const gpK = Math.round(tulK * tulgpRate);
                 const mtU = Math.round(tulU * t.tulmt);
@@ -1724,7 +1648,6 @@
                 const brutoTotal = brutoU + brutoK;
                 const totalNettExtra = Math.round(smCnt * t.shiftMalam + hrCnt * t.hariRayaNett);
 
-                // Period Dates
                 const daysInM = new Date(currentYear, currentMonth + 1, 0).getDate();
                 const nextM = (currentMonth + 1) % 12;
                 const nextY = currentMonth === 11 ? currentYear + 1 : currentYear;
@@ -1735,12 +1658,10 @@
                 setText('infoTglBayar', `${payD} ${BULAN[nextM]} ${nextY}`);
                 setText('rekapPeriodeLabel', `${BULAN[currentMonth]} ${currentYear}`);
 
-                // Header 3-Metric Summary Pill (Utama)
                 setText('kpiJamAktual', `${totalJamU} jam`);
                 setText('kpiJamTul', fmtJam(tulU));
                 setText('kpiBrutoShort', fmtNum(brutoU));
 
-                // Rekap Table Counts & Figures
                 setText('sub_gpCount', `${fmtJam(tulU)} / ${fmtJam(tulK)} TUL`);
                 setText('sub_mtCount', `${fmtJam(tulU)} / ${fmtJam(tulK)} TUL`);
                 setText('sub_mknCount', `${mknCntU}x / ${mknCntK}x`);
@@ -1753,7 +1674,6 @@
                 setText('r_prUtama', fmtNum(prU)); setText('r_prKor', fmtNum(prK)); setText('r_prTotal', fmtNum(prU + prK));
                 setText('r_bruttoUtama', fmtNum(brutoU)); setText('r_bruttoKor', fmtNum(brutoK)); setText('r_bruttoTotal', fmtNum(brutoTotal));
 
-                // Estimasi Tax PPh 21
                 const rate = (Number(pj.rate) || 0) / 100;
                 let tunjPajak = 0, potPajak = 0, nettoAkhir = brutoTotal + totalNettExtra;
                 if (pj.mode === 'grossup' && rate > 0 && rate < 1) {
@@ -1778,10 +1698,9 @@
                     trRow.classList.add('hidden'); trRow.classList.remove('flex');
                 }
 
-                // Print-Ready PDF Content
                 setText('pdfPeriode', `Periode: 01–${daysInM} ${BULAN[currentMonth]} ${currentYear} • Est. Bayar: ${payD} ${BULAN[nextM]} ${nextY}`);
-                setText('pdfNama', p.nama);
-                setText('pdfMeta', `NPK ${p.npk} • ${p.divisi} • ${p.dept} • ${p.ptkpStatus}`);
+                setText('pdfNama', p.nama || '-');
+                setText('pdfMeta', `NPK ${p.npk || '-'} • ${p.divisi || '-'} • ${p.dept || '-'} • ${p.ptkpStatus || '-'}`);
                 $('pdfTableBody').innerHTML = `
                     <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">U. Lembur GP (${fmtJam(tulU)} / ${fmtJam(tulK)} TUL)</td><td style="text-align:right;padding:6px 8px;border-bottom:1px solid #e2e8f0;">${fmtNum(gpU)}</td><td style="text-align:right;padding:6px 8px;border-bottom:1px solid #e2e8f0;">${fmtNum(gpK)}</td><td style="text-align:right;padding:6px 8px;border-bottom:1px solid #e2e8f0;font-weight:700;">${fmtNum(gpU + gpK)}</td></tr>
                     <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">U. Lembur MT (${fmtJam(tulU)} / ${fmtJam(tulK)} TUL)</td><td style="text-align:right;padding:6px 8px;border-bottom:1px solid #e2e8f0;">${fmtNum(mtU)}</td><td style="text-align:right;padding:6px 8px;border-bottom:1px solid #e2e8f0;">${fmtNum(mtK)}</td><td style="text-align:right;padding:6px 8px;border-bottom:1px solid #e2e8f0;font-weight:700;">${fmtNum(mtU + mtK)}</td></tr>
@@ -1805,7 +1724,7 @@
 
             document.addEventListener('DOMContentLoaded', () => {
                 initStorage();
-                $('korTanggal').value = '2026-10-28';
+                $('korTanggal').value = selectedDate;
                 try {
                     if (localStorage.getItem(AUTH_KEY) === '1') tampilkanApp();
                 } catch (e) {}
